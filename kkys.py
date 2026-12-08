@@ -46,8 +46,8 @@ class Spider(Spider):
 
     # 图片 CDN 域名（主站 /vod1/ 路径有 cdndefend，CDN 可直接访问）
     //PIC_CDN = 'https://vres.jzxjlj.com'
-    match = re.search(r'https?://[^/."\' ]+\.([a-zA-Z0-9-]+\.[a-zA-Z]+)/[^"\' ]*qrcode\.min\.js', html,)
-    PIC_CDN = f'https://vres.{match.group(1)}' if match else ''
+    picmatch = re.search(r'https?://[^/."\' ]+\.([a-zA-Z0-9-]+\.[a-zA-Z]+)/[^"\' ]*qrcode\.min\.js', html,)
+    PIC_CDN = f'https://vres.{picmatch.group(1)}' if picmatch else ''
 
     host = ''
 
