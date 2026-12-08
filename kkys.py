@@ -45,7 +45,7 @@ class Spider(Spider):
     ]
 
     # 图片 CDN 域名（主站 /vod1/ 路径有 cdndefend，CDN 可直接访问）
-    PIC_CDN = 'https://vres.cyscyy.com'
+    PIC_CDN = 'https://vres.jzxjlj.com'
 
     host = ''
 
