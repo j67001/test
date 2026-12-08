@@ -45,13 +45,7 @@ class Spider(Spider):
     ]
 
     # 图片 CDN 域名（主站 /vod1/ 路径有 cdndefend，CDN 可直接访问）
-    //PIC_CDN = 'https://vres.jzxjlj.com'
-    picmatch = re.search( r'shortcut icon.*?https?://[^/."\' ]+\.([a-zA-Z0-9-]+\.[a-zA-Z]+)', html, re.S, )
-    PIC_CDN = (
-        f'https://vres.{picmatch.group(1)}'
-        if picmatch
-        else 'https://vres.jzxjlj.com'
-    )
+    PIC_CDN = 'https://vres.jzxjlj.com'
 
     host = ''
 
