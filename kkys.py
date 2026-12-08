@@ -50,7 +50,7 @@ class Spider(Spider):
     PIC_CDN = (
         f'https://vres.{picmatch.group(1)}'
         if picmatch
-        else 'https://vf.jzxjlj.com'
+        else 'https://vres.jzxjlj.com'
     )
 
     host = ''
