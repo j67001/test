@@ -49,7 +49,7 @@ class Spider(Spider):
     picmatch = re.search(
     r'rel=["\']shortcut icon["\'][^>]*href=["\']https?://[^/."\' ]+\.([a-zA-Z0-9-]+\.[a-zA-Z]+)',
     html,)
-    PIC_CDN = f'https://vres.{picmatch.group(1)}' if picmatch else ''
+    PIC_CDN = f'https://vres.{picmatch.group(1)}'
 
     host = ''
 
