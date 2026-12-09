@@ -92,14 +92,16 @@ class Spider(Spider):
                     'value': [{'n': '全部', 'v': ''}] + [{'n': str(y), 'v': str(y)} for y in valid_years]
                 })
 
-            # 语言筛选
-            sorts = fdata.get('sorts', [])
-            if sorts:
-                filters_list.append({
-                    'key': 'sort',
-                    'name': '语言',
-                    'value': [{'n': '全部', 'v': ''}] + [{'n': l['name'], 'v': l['sort_id']} for l in sorts]
-                })
+            # 排序筛选（前端固定配置，不依赖 API 返回）
+            filters_list.append({
+                'key': 'sort',
+                'name': '排序',
+                'value': [
+                    {'n': '最近更新', 'v': 'recently_updated'},
+                    {'n': '发布时间', 'v': 'published_year'},
+                    {'n': '人气', 'v': 'popularity'}
+                ]
+            })
 
             result['filters'][cat_id] = filters_list
 
