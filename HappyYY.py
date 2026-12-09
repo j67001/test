@@ -93,17 +93,17 @@ LINE_NAMES = {
 
 # 站点原始每页固定 24 卡片; 爬虫端用并发拉 3 页合并 -> 实际每页 72
 PAGE_SIZE_RAW = 24            # 站点单页卡片数
-PAGE_FETCH = 3                # 爬虫一次并发拉的页数 (3 * 24 = 72)
+PAGE_FETCH = 1                # 爬虫一次并发拉的页数 (3 * 24 = 72)
 PAGE_SIZE = PAGE_SIZE_RAW * PAGE_FETCH  # 暴露给前端的每页大小
-HOME_FETCH = 2                # 首页每个分类拉几页 (2 * 24 = 48)
+HOME_FETCH = 1                # 首页每个分类拉几页 (2 * 24 = 48)
 HOME_PER_CLS = 12             # 首页每个分类取前 N 个
 HOME_TOTAL = 48               # 首页总卡片数
 CACHE_TTL = 600               # 首页/搜索/分类缓存 10 分钟
 NBY_TTL = 1800                # NBY 直链缓存 30 分钟
 SEARCH_SIZE = 20              # 搜索每页条数
 SUGGEST_LIMIT = 100           # 搜索单次拉取上限
-LIST_TIMEOUT = 6              # 列表页超时
-DETAIL_TIMEOUT = 8            # 详情页超时
+LIST_TIMEOUT = 10              # 列表页超时
+DETAIL_TIMEOUT = 12            # 详情页超时
 
 # 图片压缩参数: 站点静态资源多数是 img.kxyy1.cc 上 webp/jpg,
 # 加 ?w= 走站点 CDN 缩略图, 体积通常降到 1/5 ~ 1/10
@@ -116,9 +116,9 @@ PIC_QUALITY = "75"            # webp/jpeg 质量
 # ============================================================
 
 RE_CARD = re.compile(
-    r'/voddetail/(\d+)\.html"[^>]*><img[^>]*src="([^"]+)"'
+    r'/voddetail/(\d+)\.html"[^>]*><img[^>]+(?:data-original|data-src|src)="([^"]+)"'
     r'[^>]*>(?:<span[^>]*>([^<]*)</span>)?</a>'
-    r'<div[^>]*><h3[^>]*>([^<]*)</h3><p[^>]*>([^<]*)</p>')
+    r'<div[^>]*><h3[^>]*>([^<]*)</h3><p[^>]*>([^<]*)</p>'
 # 在迴圈外單獨定義一個只找分數的正則表達式
 RE_CARD_SCORE = re.compile(r'class="ribbon[^>]*>([\d.]+)</strong>')
 RE_TITLE = re.compile(r'<h1[^>]*>([^<]+)</h1>')
@@ -157,9 +157,8 @@ class Spider(BaseSpider):
         self._header = {
             "User-Agent": UA,
             "Referer": self._host + "/",
-            "Accept": "*/*",
-            # 强优先 webp, 站点 CDN 通常会返回 webp 缩略图
-            "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+            "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
         }
         # 缓存: 首页列表 / 搜索结果 / 分类页 / NBY 直链
         self._home_cache = []
@@ -221,7 +220,7 @@ class Spider(BaseSpider):
         已是缩略图或非站点域时不强行加参, 避免破坏第三方图床。"""
         if not url:
             return url
-        if not (".kxyy" in url or url.startswith(HOST) or "//wework.qpic" in url):
+        if not (".kxyy" in url or url.startswith(HOST) or "//img.kxyy" in url):
             return url
         # 已经是问号参数结尾就不再叠加
         if "?" in url:
