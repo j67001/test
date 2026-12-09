@@ -64,7 +64,7 @@ class Spider(Spider):
             filters_list = []
 
             # 地区筛选（排除 体育 与 短剧 分类）
-            no_area_cats = {'151438147807346693', '331153971999670710'}
+            no_area_cats = {'151438147807346690', '151438147807346691', '151438147807346693', '331153971999670710'}
             if str(cat_id) not in no_area_cats:
                 allowed_areas = { '欧美', '台湾', '日本', '泰国', '大陆', '韩国', '香港', '印度', '新加坡', '马来西亚', '其它' }
                 areas = fdata.get('areas', [])
@@ -86,7 +86,7 @@ class Spider(Spider):
 
             # 年份筛选（过滤掉异常年份）
             years = fdata.get('published_years', [])
-            valid_years = [y for y in years if isinstance(y, int) and 2000 <= y <= 2035]
+            valid_years = [y for y in years if isinstance(y, int) and 2000 <= y <= 2026]
             if valid_years:
                 filters_list.append({
                     'key': 'year',
