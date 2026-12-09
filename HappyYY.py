@@ -221,7 +221,7 @@ class Spider(BaseSpider):
         已是缩略图或非站点域时不强行加参, 避免破坏第三方图床。"""
         if not url:
             return url
-        if not (".kxyy" in url or url.startswith(HOST) or "//img.kxyy" in url):
+        if not (".kxyy" in url or url.startswith(HOST) or "//wework.qpic" in url):
             return url
         # 已经是问号参数结尾就不再叠加
         if "?" in url:
