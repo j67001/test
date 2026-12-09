@@ -51,7 +51,7 @@ except ImportError:  # noqa: E402
 # 常量
 # ============================================================
 
-HOST = "https://www.kxyy1.cc"
+HOST = "https://www.kxyy6.cc"
 UA = ("Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36"
       " (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36")
 
