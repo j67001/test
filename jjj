@@ -27,7 +27,7 @@
 //{"key":"爱瓜_PY2","name":"🍉爱瓜.py2","type":3,"api":"https://github.com/caltop/TVboxo/raw/main/Py/爱瓜影视.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1,"playerType":2},
 //{"key":"爱瓜_PY3","name":"🍉爱瓜.py3","type":3,"api":"https://github.com/maoystv/6/raw/refs/heads/main/PY/爱瓜(代理).py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1,"playerType":2},
 {"key":"MomoVod_XBPQ","name":"MomoVod","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
-"数组": "class=\"myui-vodlist__box\">&&</a[不包含:倫理片]"",
+"数组": "class=\"myui-vodlist__box\">&&</a[不包含:倫理片]",
 "副标题": "pic-text text-center\">&&</span>+✨+b70000;\">&&</span>",
 "简介": "劇情簡介\',&&\',\'500\',\'350\')[替换:nbsp;>> ",
 "分类url": "https://momovod.app/show/{cateId}/area/{area}/by/{by}/page/{catePg}/year/{year}.html",
