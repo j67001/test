@@ -49,12 +49,15 @@
 "分类":"電影$1#電視劇$2#動漫$3#綜藝$4",
 "排序": "時間$time#人气$hits#评分$score"
 }},
-{"key":"csp_MMOV","name":"MMOV","type": 3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
-"标题": "title=\"&&線上看\"",
-"线路标题": "分集導覽（&&）",
-"简介": "plot-lead\">&&</p>[替换:nbsp;>>.]",
-"分类url":"https://www.mmov.app/vodshow{cateId}-{area}-{by}------{catePg}---{year}.html",
-"分类": "電影$1#電視劇$2#動漫$4#綜藝$3#福利$56",
+{"key":"111tv_XBPQ","name":"111tv","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"分类url":"https://www.111tv.one/vodshow/{cateId}-{area}-{by}------{catePg}---{year}.html",
+"分类": "電影$29#電視劇$20#動漫$43#綜藝$38#短劇$52#AI短劇$66#電影解說$49",
+"地区": "大陸&韓國&日本&台灣&香港&歐美&泰國&印度&海外&美國&英國&加拿大&西班牙&其它",
+"排序": "時間$time#人气$hits#评分$score"
+}},
+{"key":"77tv_XBPQ","name":"琪琪","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"分类url":"https://www.szxwwj.com/vodshow/{cateId}-{area}-{by}------{catePg}---{year}.html",
+"分类": "電影$29#電視劇$20#動漫$43#綜藝$38#短劇$52#AI短劇$66#電影解說$49",
 "地区": "大陸&韓國&日本&台灣&香港&歐美&泰國&印度&海外&美國&英國&加拿大&西班牙&其它",
 "排序": "時間$time#人气$hits#评分$score"
 }},
