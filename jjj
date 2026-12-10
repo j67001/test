@@ -49,6 +49,16 @@
 "分类":"電影$1#電視劇$2#動漫$3#綜藝$4",
 "排序": "時間$time#人气$hits#评分$score"
 }},
+{"key":"csp_MMOV","name":"MMOV","type": 3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"标题": "title=\"&&線上看\"",
+"线路标题": "分集導覽（&&）",
+"简介": "plot-lead\">&&</p>[替换:nbsp;>>.]",
+"分类url":"https://www.mmov.app/vodshow{cateId}-{area}-{by}------{catePg}---{year}.html",
+"分类": "電影$1#電視劇$2#動漫$4#綜藝$3#福利$56",
+"地区": "大陸&韓國&日本&台灣&香港&歐美&泰國&印度&海外&美國&英國&加拿大&西班牙&其它",
+"排序": "時間$time#人气$hits#评分$score"
+}},
+
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py2","name": "⚡MFFM.py2","type": 3,"api": "https://github.com/chiang1102/a/raw/main/py/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py4","name": "⚡MFFM.py4","type": 3,"api": "https://github.com/j67001/test/raw/main/mffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
