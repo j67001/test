@@ -65,9 +65,9 @@
 }},
 {"key":"eynytv_XBPQ","name":"伊莉","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
 "请求头":"User-Agent$PC_UA",
-"简介": "class=\"whitespace-pre-line&&</p>",
+"简介": "class=\"whitespace-pre-line text-[15px] leading-[1.85] text-ink-2\">&&</p>",
 "线路数组": "class=\"btn btn-ghost&&</summary>",
-"线路标题": ">&&資源・線路1",
+"线路标题": "truncate\">&&・線路1",
 "播放数组": "class=\"episode-grid&&</div>",
 "播放列表": "<a&&/a>", 
 "播放标题": "truncate\">&&<",
