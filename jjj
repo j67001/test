@@ -57,7 +57,7 @@
 }},
 {"key":"77tv_XBPQ","name":"琪琪","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
 "分类url":"https://www.szxwwj.com/vodshow/{cateId}-{area}-{by}------{catePg}---{year}.html",
-"分类": "電影$29#電視劇$20#動漫$43#綜藝$38#短劇$52#AI短劇$66#電影解說$49",
+"分类": "電影$20#電視劇$35#動漫$48#綜藝$43#短劇$55#電影解說$54#預告$63",
 "地区": "大陸&韓國&日本&台灣&香港&歐美&泰國&印度&海外&美國&英國&加拿大&西班牙&其它",
 "排序": "時間$time#人气$hits#评分$score"
 }},
