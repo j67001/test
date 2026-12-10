@@ -80,7 +80,7 @@
 {"key":"8TV_XBPQ","name":"楓林網2","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
 "分类url":"https://imaple8.tv/vodtype/{cateId}-{area}-{by}------{catePg}---{year}.html",
 "分类":"電影$1#電視劇$2#動漫$4#綜藝$3",
-"排序": "時間$new#人气$hot#评分$score"
+"排序": "時間$time#人气$hits#评分$score"
 }},
 
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
