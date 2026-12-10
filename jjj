@@ -43,6 +43,8 @@
 "排序": "時間$time#人气$hits#评分$score"
 }},
 {"key":"bowang_XBPQ","name":"播王","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"线路标题": "data-dropdown-value=\"&&\"",
+"简介": "module-info-introduction-content\">&&</p>[替换:nbsp;>>.]",
 "分类url":"https://bowang.su/show/{cateId}/area/{area}/by/{by}/page/{catePg}/year/{year}.html",
 "分类":"電影$1#電視劇$2#動漫$3#綜藝$4",
 "排序": "時間$time#人气$hits#评分$score"
