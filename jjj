@@ -70,7 +70,7 @@
 "线路标题": ">&&資源・線路1",
 "播放数组": "class=\"episode-grid&&</div>",
 "播放列表": "<a&&/a>", 
-"播放标题": ">&&<",
+"播放标题": "truncate\">&&<",
 "播放链接": "href=\"&&\"",
 "分类url":"https://eynytv.com/{cateId}?area={area}&year={year}&sort={by}&pg={catePg}",
 "分类": "電影$movie#電視劇$series#動漫$anime#綜藝$variety#短劇$short#紀錄片$doc#體育$sports",
