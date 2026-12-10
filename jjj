@@ -65,10 +65,16 @@
 }},
 {"key":"eynytv_XBPQ","name":"伊莉","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
 "请求头":"User-Agent$PC_UA",
+"线路数组": "class=\"truncate\"&&</span>",
+"线路标题": ">&&資源・線路1",
+"播放数组": "class=\"episode-grid&&</div>",
+"播放列表": "<a&&/a>", 
+"播放标题": ">&&<",
+"播放链接": "href=\"&&\"",
 "分类url":"https://eynytv.com/{cateId}?area={area}&year={year}&sort={by}",
 "分类": "電影$movie#電視劇$series#動漫$anime#綜藝$variety#短劇$short#紀錄片$doc#體育$sports",
 "地区": "大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||空||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||空",
-"排序": "時間$ #人气$hot#评分$score"
+"排序": "時間$new#人气$hot#评分$score"
 }},
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py2","name": "⚡MFFM.py2","type": 3,"api": "https://github.com/chiang1102/a/raw/main/py/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
