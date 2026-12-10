@@ -31,9 +31,17 @@
 "副标题": "pic-text text-center\">&&</span>+✨+b70000;\">&&</span>",
 "简介": "劇情簡介\',\'&&\',\'500\',\'350\')[替换:nbsp;>>.]",
 "分类url": "https://momovod.app/show/{cateId}/area/{area}/by/{by}/page/{catePg}/year/{year}.html",
-"分类": "電影$1#電視劇$2#動漫$4#綜藝$3",
+"分类": "電影$1#電視劇$2#動畫電影$22#動漫$4#綜藝$3",
 "地区": "美國&大陸&香港&臺灣&日本&韓國&法國&英國&德國&泰國&印度&意大利&西班牙&加拿大&其他||大陸&香港&臺灣&韓國&日本&美國&泰國&英國&新加坡&其他||日本&大陸&美國&韓國&香港&臺灣&法國&英國&德國&泰國&印度&意大利&西班牙&加拿大&其他||大陸&香港&臺灣&日本&韓國&美國&法國&英國&德國&泰國&印度&意大利&西班牙&加拿大&其他",
 "排序": "時間$time#人气$hits#评分$score"
+}},
+{"key":"8TV_XBPQ","name":"楓林網2","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"副标题": "pic-text text-center\">&&</span>+✨+b70000;\">&&分</span>",
+"简介": "劇情簡介\',\'&&\',\'500\',\'350\')[替换:nbsp;>>.]",
+"分类url":"https://maple8.tv/vodshow/{cateId}-{area}-{by}------{catePg}---{year}.html",
+"分类":"電影$1#電視劇$2#動畫電影$35#動漫$4#綜藝$3",
+"地区": "美國&大陸&香港&臺灣&日本&韓國&法國&英國&德國&泰國&印度&意大利&西班牙&加拿大&其他||大陸&香港&臺灣&韓國&日本&美國&泰國&英國&新加坡&其他||日本&國產&歐美&其他||內地&港臺&日韓&歐美&其他",
+"排序": "時間$new#人气$hot#评分$score"
 }},
 {"key":"99i_XBPQ","name":"99i影城","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
 "副标题": "000000;\">&&</span>",
@@ -76,11 +84,6 @@
 "分类": "電影$movie#電視劇$series#動漫$anime#綜藝$variety#短劇$short#紀錄片$doc#體育$sports",
 "地区": "大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||空||大陸$cn#台灣$tw#香港$hk#韓國$kr#日本$jp#歐美$west#泰國$th#其他$other||空",
 "排序": "時間$new#人气$hot#评分$score"
-}},
-{"key":"8TV_XBPQ","name":"楓林網2","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
-"分类url":"https://imaple8.tv/vodtype/{cateId}-{area}-{by}------{catePg}---{year}.html",
-"分类":"電影$1#電視劇$2#動漫$4#綜藝$3",
-"排序": "時間$time#人气$hits#评分$score"
 }},
 
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
