@@ -99,6 +99,8 @@
 "排序": "時間$1#人气$2#评分$3"
 }},
 {"key":"kubo2_XBPQ","name":"酷播2","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"请求头": "User-Agent@Mozilla/5.0 (Windows NT 10.0；； Win64；； x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36",
+"编码": "UTF-8",
 "分类url": "https://www.kubb.tv/list/{cateId}?page={catePg}",
 "分类": "電影$movie#電視劇$drama#動漫$anime#綜藝$variety#短劇$short"
 }},
