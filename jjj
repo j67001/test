@@ -86,7 +86,12 @@
 "排序": "時間$new#人气$hot#评分$score"
 }},
 {"key":"kubo_XBPQ","name":"酷播","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"请求头":"User-Agent$PC_UA",
+"数组": "video-teaser list-bg\">&&</a",
+"标题": "title=\"&&\"",
 "副标题": "status-text mr-1\">&& <+✨+rating\">&&<",
+"图片": "src=\"&&\"",
+"链接": "href=\"&&\"",
 "简介": "ng-star-inserted show\">&&</div>[替换:nbsp;>>.]",
 "分类url": "https://www.kubb.tv/list/{cateId}?region={area}&year={year}&orderBy={by}&page={catePg}",
 "分类": "電影$movie#電視劇$drama#動漫$anime#綜藝$variety#短劇$short",
