@@ -98,6 +98,11 @@
 "地区": "欧美&大陆&韩国&日本&香港&台湾&英国&泰国&其它||大陆&香港&台湾&韩国&日本&欧美&英国&泰国&其它||日本&大陆&欧美&韩国&香港&台湾&英国&泰国&其它||大陆&香港&台湾&日本&韩国&欧美&英国&泰国&其它||空",
 "排序": "時間$1#人气$2#评分$3"
 }},
+{"key":"kubo2_XBPQ","name":"酷播2","type":3,"api":"csp_XBPQ","searchable":1,"quickSearch":1,"filterable":1,"ext":{
+"分类url": "https://www.kubb.tv/list/{cateId}?page={catePg}",
+"分类": "電影$movie#電視劇$drama#動漫$anime#綜藝$variety#短劇$short"
+}},
+
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py2","name": "⚡MFFM.py2","type": 3,"api": "https://github.com/chiang1102/a/raw/main/py/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py4","name": "⚡MFFM.py4","type": 3,"api": "https://github.com/j67001/test/raw/main/mffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
