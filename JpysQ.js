@@ -89,7 +89,8 @@ async function home() {
   const filters = {};
   const baseSort = [{n: "最近更新", v: "1"},{n: "添加时间", v: "2"}, { n: "人气高低", v: "3" }, { n: "评分高低", v: "4" }];
   for (const [tid, d] of Object.entries(fRes.data || {})) {
-    const sortValues = tid === '0' ? baseSort.slice(1) : baseSort;
+    //const sortValues = tid === '0' ? baseSort.slice(1) : baseSort;
+    const sortValues = baseSort;
     const arr = [
       { key: "area", name: "地区", value: (d.districtList || []).map(i => ({ n: i.itemText.replace('中国', ''), v: i.itemText })) },
       { key: "year", name: "年份", value: (d.yearList || []).map(i => ({ n: i.itemText, v: i.itemText })) },
