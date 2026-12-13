@@ -50,8 +50,11 @@ const normalizeVodList = list => (list || []).map(item => {
   // "remarks" 或 "vodRemarks" 通常代表更新狀態 (如：37全)
   // "score" 或 "vodScore" 代表評分 (如：5.5)
   
-  const status = item.remarks || item.vodRemarks || item.msg || ''; 
-  const score = item.score || item.vodDoubanScore || '';
+  // 相容多種狀態與評分欄位名稱，確保電視劇集數與評分不遺漏
+  const status = String(item.vodRemarks || item.remarks || item.vodSerial || item.serial || item.msg || '').trim();
+  const rawScore = item.vodDoubanScore ?? item.vodScore ?? item.score ?? '';
+  const score = (rawScore !== '' && rawScore !== 0 && rawScore !== '0' && rawScore !== '0.0') ? String(rawScore).trim() : '';
+
   
   // 模擬 XBPQ 的 <div>&&</div>+✨+score\">&&</div> 效果
   if (status && score) {
@@ -90,7 +93,8 @@ async function home() {
   const baseSort = [{n: "最近更新", v: "1"},{n: "添加时间", v: "2"}, { n: "人气高低", v: "3" }, { n: "评分高低", v: "4" }];
   for (const [tid, d] of Object.entries(fRes.data || {})) {
     //const sortValues = tid === '0' ? baseSort.slice(1) : baseSort;
-    const sortValues = baseSort;
+    //const sortValues = baseSort;
+    const sortValues = [...baseSort];
     const arr = [
       { key: "area", name: "地区", value: (d.districtList || []).map(i => ({ n: i.itemText.replace('中国', ''), v: i.itemText })) },
       { key: "year", name: "年份", value: (d.yearList || []).map(i => ({ n: i.itemText, v: i.itemText })) },
