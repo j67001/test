@@ -83,7 +83,7 @@ async function home() {
   ]);
   const classes = (cRes.data || []).map(k => ({ type_name: k.typeName, type_id: k.typeId.toString() }));
   const filters = {};
-  const baseSort = [{n: "最近更新", v: "1"},{n: "添加时间", v: "2"}, { n: "人气高低", v: "3" }, { n: "评分高低", v: "4" }];
+  const baseSort = [{n: "最近更新", v: "11"},{n: "添加时间", v: "22"}, { n: "人气高低", v: "3" }, { n: "评分高低", v: "4" }];
   for (const [tid, d] of Object.entries(fRes.data || {})) {
     //const sortValues = tid === '0' ? baseSort.slice(1) : baseSort;
     //const sortValues = baseSort;
@@ -113,13 +113,17 @@ async function homeVod() {
 }
 
 async function category(tid, pg, _, ext = {}) {
+  // 把前端传过来的 "11" 和 "22" 还原成后端接口认识的 "1" 和 "2"
+  const sortMap = { '11': '1', '22': '2' };
+  const realSort = sortMap[ext.sort] || ext.sort || '1';
+
   const params = {
     area: ext.area || '',
     filterStatus: "1",
     lang: ext.lang || '',
     pageNum: pg,
     pageSize: "30",
-    sort: ext.sort || '1',
+    sort: realSort, // 这里使用还原后的 realSort
     sortBy: "1",
     type: ext.type || '',
     type1: tid,
