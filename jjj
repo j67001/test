@@ -107,7 +107,7 @@
 
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py2","name": "⚡MFFM.py2","type": 3,"api": "https://github.com/chiang1102/a/raw/main/py/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
-{"key": "mffm_py4","name": "⚡MFFM.py4","type": 3,"api": "https://github.com/j67001/test/raw/main/mffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
+{"key": "mffm_py3","name": "⚡MFFM.py3","type": 3,"api": "https://github.com/WaykeYu/gotv/raw/main/py/電影線上看_v2.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
     {
       "key": "biligequ9",
       "name": "[官源]bili",
