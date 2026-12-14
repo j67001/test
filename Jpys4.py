@@ -57,7 +57,7 @@ class Spider(Spider):
                 res = self.session.get(
                     f'{url}/api/mw-movie/anonymous/home/hotSearch',
                     headers=headers,
-                    timeout=1.8  # 縮短超時時間，只取反應極快的節點
+                    timeout=3.5  # 放寬超時，避免安卓舊殼網路握手延遲導致全滅
                 )
                 if res.status_code == 200:
                     data = res.json().get('data', [])
@@ -67,11 +67,10 @@ class Spider(Spider):
                 pass
             return None
 
-        # 優化 3：不使用 with 語法，拿到第一個有效結果立刻 return，背景執行緒不阻塞主程式
         executor = ThreadPoolExecutor(max_workers=len(self.url_list))
         futures = [executor.submit(fetch_home, u) for u in self.url_list]
         try:
-            for future in as_completed(futures, timeout=2.0):
+            for future in as_completed(futures, timeout=4.0):
                 res = future.result()
                 if res:
                     fastest_url, home_data = res
@@ -82,8 +81,7 @@ class Spider(Spider):
             pass
 
         executor.shutdown(wait=False)
-        return random.choice(self.url_list)
-
+        return self.url_list[0]  # 保底回傳第一個有效網址，避免隨機抽到死鏈
 
     def _get_fastest_url(self):
         def check_url(url):
@@ -229,10 +227,10 @@ class Spider(Spider):
     def _parse_vod_list(self, data_list):
         return [
             {
-                'vod_id': i.get('vodId'),
-                'vod_name': i.get('vodName'),
-                'vod_pic': i.get('vodPic'),
-                'vod_remarks': self.format_remarks(i)
+                'vod_id': str(i.get('vodId')),  # 關鍵修正：強制轉字串，解決 MacroMovie 解析空白問題
+                'vod_name': str(i.get('vodName') or ''),
+                'vod_pic': str(i.get('vodPic') or ''),
+                'vod_remarks': str(self.format_remarks(i) or '')
             }
             for i in data_list if i.get('vodId')
         ]
@@ -276,7 +274,6 @@ class Spider(Spider):
             'type1': str(cid)
         }
 
-        # 相容 ext 為字串的情況
         if isinstance(ext, str) and ext:
             try:
                 ext = json.loads(ext)
@@ -290,21 +287,24 @@ class Spider(Spider):
                     if k == 'sort':
                         params['sortBy'] = '1'
 
-        # 1. 計算簽名用（必須使用原始未編碼字元，且按字母排序）
         sorted_keys = sorted(params.keys())
         sign_query = "&".join(f"{k}={params[k]}" for k in sorted_keys)
         h = self._get_api_headers(sign_query)
-
-        # 2. 實際發送請求用（對參數值進行 URL 編碼，避免中文參數失效）
         req_query = "&".join(f"{k}={quote(params[k])}" for k in sorted_keys)
 
         try:
             url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{req_query}"
-            res = self.session.get(url, headers=h, timeout=4).json()
+            res = self.session.get(url, headers=h, timeout=6).json()
             data_list = res.get('data', {}).get('list', [])
-            return {'list': self._parse_vod_list(data_list), 'page': page}
+            return {
+                'list': self._parse_vod_list(data_list),
+                'page': int(page),
+                'pagecount': 999,  # 關鍵修正：補齊 MacroMovie 必需的分頁欄位
+                'limit': 24,
+                'total': 9999
+            }
         except Exception:
-            return {'list': [], 'page': page}
+            return {'list': [], 'page': int(page), 'pagecount': 0, 'limit': 24, 'total': 0}
 
     def detailContent(self, did):
         ids = did[0]
