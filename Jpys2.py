@@ -9,6 +9,7 @@ import time
 import requests
 import re
 import json
+import random
 
 # 為了兼容性保留
 try:
