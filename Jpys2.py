@@ -175,7 +175,7 @@ class Spider(Spider):
             return {"list": []}
 
     def categoryContent(self, cid, page, filter, ext):
-        params = {"pageNum": str(page), "pageSize": "24", "type1": str(cid)}
+        params = {"pageNum": str(page), "pageSize": "24","pagecount": 999, "limit": 24, "total": 9999, "type1": str(cid)}
         if isinstance(ext, str) and ext:
             try:
                 ext = json.loads(ext)
