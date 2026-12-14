@@ -131,28 +131,16 @@ class Spider(Spider):
         return {'list': self.normalize_list(raw_list)}
 
     def categoryContent(self, cid, page, filter, ext):
-        params = {
-            'area': ext.get('area', ''),
-            'filterStatus': '1',
-            'lang': ext.get('lang', ''),
-            'pageNum': str(page),
-            'pageSize': '30',
-            'sort': ext.get('sort', '1'),
-            'sortBy': '1',
-            'type': ext.get('type', ''),
-            'type1': str(cid),
-            'v_class': ext.get('v_class', ''),
-            'year': ext.get('year', '')
-        }
+        # 依據網站實際 API 參數調整（常見為 type1, area, year, lang, sort 等）
+        query = f"pageNum={page}&pageSize=24&type1={cid}"
+        h = self._get_api_headers(query)
         try:
-            query_str = '&'.join([f"{k}={v}" for k, v in params.items() if v != ''])
-            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query_str}"
-            res = requests.get(url, headers=self.get_headers(params), timeout=10).json()
-            vod_list = self.normalize_list(res.get('data', {}).get('list', []))
-            return {'list': vod_list, 'page': int(page), 'pagecount': 9999, 'limit': 90, 'total': 999999}
-        except Exception as e:
-            print(f"Category Error: {e}")
-            return {'list': [], 'page': int(page)}
+            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
+            res = self.session.get(url, headers=h, timeout=4).json()
+            data_list = res.get('data', {}).get('list', [])
+            return {'list': self._parse_vod_list(data_list), 'page': page}
+        except Exception:
+            return {'list': [], 'page': page}
 
     def detailContent(self, did):
         vid = str(did[0])
