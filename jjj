@@ -112,9 +112,9 @@
 //{"key": "WexAiGuLu","name": "💥咕噜","type": 3,"api": "csp_WexAiGuLuGuard","jar":"http://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg","searchable": 1,"quickSearch": 1,"changeable": 0},
 {
     "key": "咕噜",
-    "name": "💥咕噜",
+    "name": "💥咕噜2",
     "type": 3,
-    "api": "https://testingcf.jsdelivr.net/gh/LIUJEI/TS@main/XB/咕噜.py",
+    "api": "https://github.com/lihao880/asdzxc/raw/main/py/咕噜咕噜4K.py",
     "searchable":1,"quickSearch":1,"filterable":1
 },
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
