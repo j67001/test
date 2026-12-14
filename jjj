@@ -105,6 +105,8 @@
 "分类": "電影$movie#電視劇$drama#動漫$anime#綜藝$variety#短劇$short"
 }},
 {"key": "金牌_Qjs","name": "💮文采1","type": 3,"api": "https://github.com/wliqi495-create/X/raw/main/laozhang/金牌影院.js","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
+{"key": "金牌_py2","name": "💮文采2","type": 3,"api": "https://github.com/hegio/FG/raw/main/PY/金牌APP.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
+{"key": "金牌_py3","name": "💮文采3","type": 3,"api": "https://github.com/franksun1211/TXT/raw/main/TVbox/VS194-SU147/drpy_js/金牌.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 
 {"key": "mffm_py1","name": "⚡MFFM.py1","type": 3,"api": "https://github.com/hown8763/VideoPyDownloader/raw/master/downloader/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
 {"key": "mffm_py2","name": "⚡MFFM.py2","type": 3,"api": "https://github.com/chiang1102/a/raw/main/py/movieffm.py","searchable":1,"quickSearch":1,"changeable":1,"ext": -true},
