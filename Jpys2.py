@@ -60,10 +60,12 @@ class Spider(Spider):
                 res = self.session.get(
                     f"{url}/api/mw-movie/anonymous/home/hotSearch",
                     headers=self._get_api_headers(referer=url),
-                    timeout=1.8,
+                    timeout=3.0,  # 放寬超時，避免部分殼層網路延遲導致全滅
                 )
-                if res.status_code == 200 and (data := res.json().get("data")):
-                    return url, data
+                if res.status_code == 200:
+                    data = res.json().get("data")
+                    if data:
+                        return url, data
             except Exception:
                 pass
             return None
@@ -71,8 +73,9 @@ class Spider(Spider):
         executor = ThreadPoolExecutor(max_workers=len(self.url_list))
         futures = [executor.submit(fetch, u) for u in self.url_list]
         try:
-            for f in as_completed(futures, timeout=2.0):
-                if res := f.result():
+            for f in as_completed(futures, timeout=3.5):
+                res = f.result()
+                if res:
                     self._home_cache = self._parse_vod_list(res[1])
                     return res[0]
         except Exception:
@@ -80,7 +83,20 @@ class Spider(Spider):
         finally:
             executor.shutdown(wait=False)
 
-        return random.choice(self.url_list)
+        return self.url_list[0]  # 預設回傳第一個主力網址，避免隨機抽到死鏈
+
+    def _parse_vod_list(self, data_list):
+        return [
+            {
+                "vod_id": str(i["vodId"]),  # 強制轉為字串，提高舊殼相容性
+                "vod_name": str(i.get("vodName") or ""),
+                "vod_pic": str(i.get("vodPic") or ""),
+                "vod_remarks": self.format_remarks(i),
+            }
+            for i in data_list
+            if i.get("vodId")
+        ]
+
 
     def get_filters(self):
         def opts(pairs):
@@ -175,7 +191,7 @@ class Spider(Spider):
             return {"list": []}
 
     def categoryContent(self, cid, page, filter, ext):
-        params = {"pageNum": str(page), "pageSize": "24","pagecount": 999, "limit": 24, "total": 9999, "type1": str(cid)}
+        params = {"pageNum": str(page), "pageSize": "24", "type1": str(cid)}
         if isinstance(ext, str) and ext:
             try:
                 ext = json.loads(ext)
