@@ -8,6 +8,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+from urllib.parse import quote
 
 try:
     from base.spider import Spider
@@ -98,7 +99,7 @@ class Spider(Spider):
                     {'n': '韓國', 'v': '韩国'}, {'n': '印度', 'v': '印度'}, {'n': '泰國', 'v': '泰国'},
                     {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'type2', 'name': '类型', 'value': [
+                {'key': 'type', 'name': '类型', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '動畫', 'v': '33'}, {'n': '喜劇', 'v': '22'},
                     {'n': '動作', 'v': '23'}, {'n': '科幻', 'v': '30'}, {'n': '愛情', 'v': '26'},
                     {'n': '懸疑', 'v': '27'}, {'n': '奇幻', 'v': '87'}, {'n': '劇情', 'v': '37'},
@@ -106,7 +107,7 @@ class Spider(Spider):
                     {'n': '戰爭', 'v': '25'}, {'n': '冒險', 'v': '31'}, {'n': '災難', 'v': '81'},
                     {'n': '倫理', 'v': '83'}, {'n': '其他', 'v': '43'}
                 ]},
-                {'key': 'vType', 'name': '剧情', 'value': [
+                {'key': 'v_type', 'name': '剧情', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '喜劇', 'v': '喜剧'}, {'n': '動作', 'v': '动作'},
                     {'n': '愛情', 'v': '爱情'}, {'n': '科幻', 'v': '科幻'}, {'n': '懸疑', 'v': '悬疑'},
                     {'n': '奇幻', 'v': '奇幻'}, {'n': '恐怖', 'v': '恐怖'}, {'n': '劇情', 'v': '剧情'},
@@ -123,7 +124,7 @@ class Spider(Spider):
                     {'n': '台灣', 'v': '中国台湾'}, {'n': '日本', 'v': '日本'}, {'n': '韓國', 'v': '韩国'},
                     {'n': '美國', 'v': '美国'}, {'n': '泰國', 'v': '泰国'}, {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'vType', 'name': '剧情', 'value': [
+                {'key': 'v_type', 'name': '剧情', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '古裝', 'v': '古装'}, {'n': '戰爭', 'v': '战争'},
                     {'n': '喜劇', 'v': '喜剧'}, {'n': '家庭', 'v': '家庭'}, {'n': '犯罪', 'v': '犯罪'},
                     {'n': '動作', 'v': '动作'}, {'n': '奇幻', 'v': '奇幻'}, {'n': '劇情', 'v': '剧情'},
@@ -137,7 +138,7 @@ class Spider(Spider):
                     {'n': '全部', 'v': ''}, {'n': '日本', 'v': '日本'}, {'n': '大陸', 'v': '中国大陆'},
                     {'n': '美國', 'v': '美国'}, {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'vType', 'name': '剧情', 'value': [
+                {'key': 'v_type', 'name': '剧情', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '喜劇', 'v': '喜剧'}, {'n': '科幻', 'v': '科幻'},
                     {'n': '熱血', 'v': '热血'}, {'n': '冒險', 'v': '冒险'}, {'n': '動作', 'v': '动作'},
                     {'n': '運動', 'v': '运动'}, {'n': '戰爭', 'v': '战争'}, {'n': '兒童', 'v': '儿童'}
@@ -151,7 +152,7 @@ class Spider(Spider):
                     {'n': '台灣', 'v': '中国台湾'}, {'n': '日本', 'v': '日本'}, {'n': '韓國', 'v': '韩国'},
                     {'n': '美國', 'v': '美国'}, {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'vType', 'name': '剧情', 'value': [
+                {'key': 'v_type', 'name': '剧情', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '真人秀', 'v': '真人秀'}, {'n': '音樂', 'v': '音乐'},
                     {'n': '脫口秀', 'v': '脱口秀'}
                 ]},
@@ -159,12 +160,12 @@ class Spider(Spider):
                 {'key': 'sort', 'name': '排序', 'value': sort_options}
             ],
             '88': [
-                {'key': 'type2', 'name': '类型', 'value': [
+                {'key': 'type', 'name': '类型', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '喜剧', 'v': '100'}, {'n': '古裝', 'v': '96'},
                     {'n': '劇情', 'v': '94'}, {'n': '奇幻', 'v': '99'}, {'n': '爱情', 'v': '95'},
                     {'n': '悬疑', 'v': '97'}, {'n': '惊悚', 'v': '98'}
                 ]},
-                {'key': 'vType', 'name': '剧情', 'value': [
+                {'key': 'v_type', 'name': '剧情', 'value': [
                     {'n': '全部', 'v': ''}, {'n': '逆襲', 'v': '逆袭'}, {'n': '甜寵', 'v': '甜宠'},
                     {'n': '虐戀', 'v': '虐恋'}, {'n': '穿越', 'v': '穿越'}, {'n': '重生', 'v': '重生'},
                     {'n': '劇情', 'v': '剧情'}, {'n': '科幻', 'v': '科幻'}, {'n': '武俠', 'v': '武侠'},
@@ -235,25 +236,35 @@ class Spider(Spider):
 
     def categoryContent(self, cid, page, filter, ext):
         params = {
-            'pageNum': page,
-            'pageSize': 24,
-            'type1': cid
+            'pageNum': str(page),
+            'pageSize': '24',
+            'type1': str(cid)
         }
-        
+
+        # 相容 ext 為字串的情況
+        if isinstance(ext, str) and ext:
+            try:
+                ext = json.loads(ext)
+            except Exception:
+                ext = {}
+
         if ext and isinstance(ext, dict):
             for k, v in ext.items():
                 if v:
-                    params[k] = v
-                    # 若有選擇排序，自動補上 API 所需的 sortBy=1
+                    params[k] = str(v)
                     if k == 'sort':
                         params['sortBy'] = '1'
 
-        # 依 key 字母順序排列組合成 query（確保簽名計算正確）
-        query = "&".join(f"{k}={params[k]}" for k in sorted(params.keys()))
-        h = self._get_api_headers(query)
-        
+        # 1. 計算簽名用（必須使用原始未編碼字元，且按字母排序）
+        sorted_keys = sorted(params.keys())
+        sign_query = "&".join(f"{k}={params[k]}" for k in sorted_keys)
+        h = self._get_api_headers(sign_query)
+
+        # 2. 實際發送請求用（對參數值進行 URL 編碼，避免中文參數失效）
+        req_query = "&".join(f"{k}={quote(params[k])}" for k in sorted_keys)
+
         try:
-            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
+            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{req_query}"
             res = self.session.get(url, headers=h, timeout=4).json()
             data_list = res.get('data', {}).get('list', [])
             return {'list': self._parse_vod_list(data_list), 'page': page}
