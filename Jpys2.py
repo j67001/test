@@ -201,6 +201,18 @@ class Spider(Spider):
             for i in data_list if i.get('vodId')
         ]
 
+     def homeContent(self, filter):
+        return {
+            'class': [
+                {'type_id': '1', 'type_name': '电影'},
+                {'type_id': '2', 'type_name': '电视剧'},
+                {'type_id': '3', 'type_name': '综艺'},
+                {'type_id': '4', 'type_name': '动漫'},
+                {'type_id': '88', 'type_name': '短剧'}
+            ],
+            'filters': self.get_filters()
+        }
+
     def homeVideoContent(self):
         try:
             h = self._get_api_headers('')
