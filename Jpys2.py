@@ -9,7 +9,9 @@ import time
 import requests
 import re
 import json
+import uuid
 import random
+from concurrent.futures import ThreadPoolExecutor
 
 # 為了兼容性保留
 try:
@@ -38,6 +40,15 @@ class Spider(Spider):
         self.ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
         self.error_url = "https://sf1-cdn-tos.huoshanstatic.com/obj/media-fe/xgplayer_doc_video/mp4/xgplayer-demo-720p.mp4"
         self.api_key = "cb808529bae6b6be45ecfab29a4889bc"
+        self.session = requests.Session()  # 關鍵1：複用長連線
+
+    def get_headers(self, params=None):
+        t = str(int(time.time() * 1000))
+        valid = {k: v for k, v in (params or {}).items() if v not in (None, '')}
+        valid.update({'key': self.api_key, 't': t})
+        raw = '&'.join(f"{k}={v}" for k, v in valid.items())
+        sign = hashlib.sha1(hashlib.md5(raw.encode()).hexdigest().encode()).hexdigest()
+        return {'User-Agent': self.ua, 'sign': sign, 't': t, 'deviceid': str(uuid.uuid4()), 'Referer': f"{self.home_url}/"}
 
     def get_sign(self, data_str):
         """通用簽名生成函數"""
