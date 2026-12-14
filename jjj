@@ -104,7 +104,7 @@
 "分类url": "https://www.kubb.tv/list/{cateId}?page={catePg}",
 "分类": "電影$movie#電視劇$drama#動漫$anime#綜藝$variety#短劇$short"
 }},
-{"key": "金牌_Qjs","name": "💮文采1","type": 3,"api": "https://github.com/wliqi495-create/X/raw/main/laozhang/金牌影院.js","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
+{"key": "金牌_Qjs","name": "💮文采1","type": 3,"api": "https://github.com/j67001/test/raw/main/JpysQ.js","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "金牌_py2","name": "💮文采2","type": 3,"api": "https://github.com/hegio/FG/raw/main/PY/金牌APP.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "金牌_py3","name": "💮文采3","type": 3,"api": "https://github.com/j67001/test/raw/main/Jpys2.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 
