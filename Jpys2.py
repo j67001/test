@@ -23,7 +23,7 @@ class Spider(Spider):
         return "Aidianying_Fixed"
 
     def init(self, extend):
-        //self.home_url = 'https://www.sizhengxt.com'
+        #self.home_url = 'https://www.sizhengxt.com'
         url_list = [
             "https://www.sizhengxt.com",
             "https://www.hkybqufgh.com",
