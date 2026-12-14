@@ -270,6 +270,34 @@ class Spider(Spider):
         }
         return filter_dict
 
+    def format_remarks(self, item):
+        # 1. 相容多種狀態欄位（保留原本針對電影 typeId1 == '1' 取 vodVersion 的邏輯）
+        if str(item.get('typeId1')) == '1':
+            status = str(item.get('vodVersion') or '').strip()
+        else:
+            status = str(
+                item.get('vodRemarks') or 
+                item.get('remarks') or 
+                item.get('vodSerial') or 
+                item.get('serial') or 
+                item.get('msg') or ''
+            ).strip()
+
+        # 2. 相容多種評分欄位
+        raw_score = item.get('vodDoubanScore') or item.get('vodScore') or item.get('score') or ''
+        score_str = str(raw_score).strip()
+        
+        # 過濾空值與 0 分
+        score = score_str if score_str not in ('', '0', '0.0') else ''
+
+        # 3. 組合顯示字串
+        if status and score:
+            return f"{status} ✨ {score}"
+        elif score:
+            return f"✨ {score}"
+        else:
+            return status
+
     def homeVideoContent(self):
         video_list = []
         t = str(int(time.time() * 1000))
@@ -283,7 +311,8 @@ class Spider(Spider):
                     'vod_id': i['vodId'],
                     'vod_name': i['vodName'],
                     'vod_pic': i['vodPic'],
-                    'vod_remarks': i.get('vodVersion') if i.get('typeId1') == 1 else i.get('vodRemarks', '')
+                    # 'vod_remarks': i.get('vodVersion') if str(i.get('typeId1')) == '1' else i.get('vodRemarks', '')
+                    'vod_remarks': self.format_remarks(i)
                 })
         except: pass
         return {'list': video_list}
@@ -333,7 +362,8 @@ class Spider(Spider):
                             'vod_id': i.get('vodId'),
                             'vod_name': i.get('vodName'),
                             'vod_pic': i.get('vodPic'),
-                            'vod_remarks': i.get('vodVersion') if str(i.get('typeId1')) == '1' else i.get('vodRemarks', '')
+                            # 'vod_remarks': i.get('vodVersion') if str(i.get('typeId1')) == '1' else i.get('vodRemarks', '')
+                            'vod_remarks': self.format_remarks(i)
                         })
         except Exception as e:
             print(f"Category Error: {e}")
@@ -354,7 +384,9 @@ class Spider(Spider):
                 'type_name': data.get('typeName'),
                 'vod_id': ids,
                 'vod_name': data.get('vodName'),
-                'vod_remarks': data.get('vodRemarks'),
+                # 修改這一行，改用共用函式格式化狀態與評分
+                # 'vod_remarks': data.get('vodRemarks'),
+                'vod_remarks': self.format_remarks(data),
                 'vod_year': data.get('vodYear'),
                 'vod_area': data.get('vodArea'),
                 'vod_actor': data.get('vodActor'),
@@ -380,7 +412,8 @@ class Spider(Spider):
                     'vod_id': i['vodId'],
                     'vod_name': i['vodName'],
                     'vod_pic': i['vodPic'],
-                    'vod_remarks': i.get('vodVersion') if i.get('typeId1') == 1 else i.get('vodRemarks', '')
+                    # 'vod_remarks': i.get('vodVersion') if str(i.get('typeId1')) == '1' else i.get('vodRemarks', '')
+                    'vod_remarks': self.format_remarks(i)
                 })
         except: pass
         return {'list': video_list}
