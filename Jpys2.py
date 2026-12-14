@@ -311,9 +311,9 @@ class Spider(Spider):
 
                 if end_idx != -1:
                     raw_json = text[start_idx:end_idx]
-                    # 處理 Next.js 雙重轉義字元
+                    # 僅還原 Next.js 字串內的雙重轉義引號與斜線，避免破壞 UTF-8 中文編碼
                     if '\\"' in raw_json:
-                        raw_json = raw_json.encode('utf-8').decode('unicode_escape')
+                        raw_json = raw_json.replace('\\\\', '\\').replace('\\"', '"')
                     
                     data_list = json.loads(raw_json)
                     for i in data_list:
