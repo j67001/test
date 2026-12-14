@@ -94,90 +94,83 @@ class Spider(Spider):
         }
 
     def get_filters(self):
-        years = [{'n': '全部', 'v': ''}] + [{'n': str(y), 'v': f'/year/{y}'} for y in range(2026, 2009, -1)]
+        years = [{'n': '全部', 'v': ''}] + [{'n': str(y), 'v': str(y)} for y in range(2026, 2009, -1)]
         sort_options = [
-            {'n': '最近更新', 'v': '/sort/1/sortBy/1'},
-            {'n': '上架時間', 'v': '/sort/2/sortBy/1'},
-            {'n': '人氣高低', 'v': '/sort/3/sortBy/1'},
-            {'n': '評分高低', 'v': '/sort/4/sortBy/1'}
+            {'n': '最近更新', 'v': '1'},
+            {'n': '上架時間', 'v': '2'},
+            {'n': '人氣高低', 'v': '3'},
+            {'n': '評分高低', 'v': '4'}
         ]
-        movie_sort = [{'n': '上映時間', 'v': '/sort/1/sortBy/1'}] + sort_options[1:]
+        movie_sort = [{'n': '上映時間', 'v': '1'}] + sort_options[1:]
 
         return {
             '1': [
                 {'key': 'area', 'name': '地区', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '大陸', 'v': '/area/中国大陆'}, {'n': '香港', 'v': '/area/中国香港'},
-                    {'n': '台灣', 'v': '/area/中国台湾'}, {'n': '美國', 'v': '/area/美国'}, {'n': '日本', 'v': '/area/日本'},
-                    {'n': '韓國', 'v': '/area/韩国'}, {'n': '印度', 'v': '/area/印度'}, {'n': '泰國', 'v': '/area/泰国'},
-                    {'n': '其他', 'v': '/area/其他'}
+                    {'n': '全部', 'v': ''}, {'n': '大陸', 'v': '中国大陆'}, {'n': '香港', 'v': '中国香港'},
+                    {'n': '台灣', 'v': '中国台湾'}, {'n': '美國', 'v': '美国'}, {'n': '日本', 'v': '日本'},
+                    {'n': '韓國', 'v': '韩国'}, {'n': '印度', 'v': '印度'}, {'n': '泰國', 'v': '泰国'},
+                    {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'type', 'name': '类型', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '動畫', 'v': '/type/33'}, {'n': '喜劇', 'v': '/type/22'},
-                    {'n': '動作', 'v': '/type/23'}, {'n': '科幻', 'v': '/type/30'}, {'n': '愛情', 'v': '/type/26'},
-                    {'n': '懸疑', 'v': '/type/27'}, {'n': '奇幻', 'v': '/type/87'}, {'n': '劇情', 'v': '/type/37'},
-                    {'n': '恐怖', 'v': '/type/36'}, {'n': '犯罪', 'v': '/type/35'}, {'n': '驚悚', 'v': '/type/34'},
-                    {'n': '戰爭', 'v': '/type/25'}, {'n': '冒險', 'v': '/type/31'}, {'n': '災難', 'v': '/type/81'},
-                    {'n': '倫理', 'v': '/type/83'}, {'n': '其他', 'v': '/type/43'}
+                {'key': 'type2', 'name': '类型', 'value': [
+                    {'n': '全部', 'v': ''}, {'n': '動畫', 'v': '33'}, {'n': '喜劇', 'v': '22'},
+                    {'n': '動作', 'v': '23'}, {'n': '科幻', 'v': '30'}, {'n': '愛情', 'v': '26'},
+                    {'n': '懸疑', 'v': '27'}, {'n': '奇幻', 'v': '87'}, {'n': '劇情', 'v': '37'},
+                    {'n': '恐怖', 'v': '36'}, {'n': '犯罪', 'v': '35'}, {'n': '驚悚', 'v': '34'},
+                    {'n': '戰爭', 'v': '25'}, {'n': '冒險', 'v': '31'}, {'n': '災難', 'v': '81'},
+                    {'n': '倫理', 'v': '83'}, {'n': '其他', 'v': '43'}
                 ]},
                 {'key': 'year', 'name': '年份', 'value': years},
-                {'key': 'by', 'name': '排序', 'value': movie_sort}
+                {'key': 'sort', 'name': '排序', 'value': movie_sort}
             ],
             '2': [
                 {'key': 'area', 'name': '地区', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '大陸', 'v': '/area/中国大陆'}, {'n': '香港', 'v': '/area/中国香港'},
-                    {'n': '台灣', 'v': '/area/中国台湾'}, {'n': '日本', 'v': '/area/日本'}, {'n': '韓國', 'v': '/area/韩国'},
-                    {'n': '美國', 'v': '/area/美国'}, {'n': '泰國', 'v': '/area/泰国'}, {'n': '其他', 'v': '/area/其他'}
+                    {'n': '全部', 'v': ''}, {'n': '大陸', 'v': '中国大陆'}, {'n': '香港', 'v': '中国香港'},
+                    {'n': '台灣', 'v': '中国台湾'}, {'n': '日本', 'v': '日本'}, {'n': '韓國', 'v': '韩国'},
+                    {'n': '美國', 'v': '美国'}, {'n': '泰國', 'v': '泰国'}, {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'class', 'name': '剧情', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '古裝', 'v': '/class/古装'}, {'n': '戰爭', 'v': '/class/战争'},
-                    {'n': '喜劇', 'v': '/class/喜剧'}, {'n': '家庭', 'v': '/class/家庭'}, {'n': '犯罪', 'v': '/class/犯罪'},
-                    {'n': '動作', 'v': '/class/动作'}, {'n': '奇幻', 'v': '/class/奇幻'}, {'n': '劇情', 'v': '/class/剧情'},
-                    {'n': '歷史', 'v': '/class/历史'}, {'n': '短片', 'v': '/class/短片'}, {'n': '其他', 'v': '/class/其他'}
+                {'key': 'type2', 'name': '剧情', 'value': [
+                    {'n': '全部', 'v': ''}, {'n': '古裝', 'v': '古装'}, {'n': '戰爭', 'v': '战争'},
+                    {'n': '喜劇', 'v': '喜剧'}, {'n': '家庭', 'v': '家庭'}, {'n': '犯罪', 'v': '犯罪'},
+                    {'n': '動作', 'v': '动作'}, {'n': '奇幻', 'v': '奇幻'}, {'n': '劇情', 'v': '剧情'},
+                    {'n': '歷史', 'v': '历史'}, {'n': '短片', 'v': '短片'}, {'n': '其他', 'v': '其他'}
                 ]},
                 {'key': 'year', 'name': '年份', 'value': years},
-                {'key': 'by', 'name': '排序', 'value': sort_options}
+                {'key': 'sort', 'name': '排序', 'value': sort_options}
             ],
             '4': [
                 {'key': 'area', 'name': '地区', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '日本', 'v': '/area/日本'}, {'n': '大陸', 'v': '/area/中国大陆'},
-                    {'n': '美國', 'v': '/area/美国'}, {'n': '其他', 'v': '/area/其他'}
+                    {'n': '全部', 'v': ''}, {'n': '日本', 'v': '日本'}, {'n': '大陸', 'v': '中国大陆'},
+                    {'n': '美國', 'v': '美国'}, {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'class', 'name': '剧情', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '喜劇', 'v': '/class/喜剧'}, {'n': '科幻', 'v': '/class/科幻'},
-                    {'n': '熱血', 'v': '/class/热血'}, {'n': '冒險', 'v': '/class/冒险'}, {'n': '動作', 'v': '/class/动作'},
-                    {'n': '運動', 'v': '/class/运动'}, {'n': '戰爭', 'v': '/class/战争'}, {'n': '兒童', 'v': '/class/儿童'}
+                {'key': 'type2', 'name': '剧情', 'value': [
+                    {'n': '全部', 'v': ''}, {'n': '喜劇', 'v': '喜剧'}, {'n': '科幻', 'v': '科幻'},
+                    {'n': '熱血', 'v': '热血'}, {'n': '冒險', 'v': '冒险'}, {'n': '動作', 'v': '动作'},
+                    {'n': '運動', 'v': '运动'}, {'n': '戰爭', 'v': '战争'}, {'n': '兒童', 'v': '儿童'}
                 ]},
                 {'key': 'year', 'name': '年份', 'value': years},
-                {'key': 'by', 'name': '排序', 'value': sort_options}
+                {'key': 'sort', 'v': sort_options, 'name': '排序'}
             ],
             '3': [
                 {'key': 'area', 'name': '地区', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '大陸', 'v': '/area/中国大陆'}, {'n': '香港', 'v': '/area/中国香港'},
-                    {'n': '台灣', 'v': '/area/中国台湾'}, {'n': '日本', 'v': '/area/日本'}, {'n': '韓國', 'v': '/area/韩国'},
-                    {'n': '美國', 'v': '/area/美国'}, {'n': '其他', 'v': '/area/其他'}
+                    {'n': '全部', 'v': ''}, {'n': '大陸', 'v': '中国大陆'}, {'n': '香港', 'v': '中国香港'},
+                    {'n': '台灣', 'v': '中国台湾'}, {'n': '日本', 'v': '日本'}, {'n': '韓國', 'v': '韩国'},
+                    {'n': '美國', 'v': '美国'}, {'n': '其他', 'v': '其他'}
                 ]},
-                {'key': 'class', 'name': '剧情', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '真人秀', 'v': '/class/真人秀'}, {'n': '音樂', 'v': '/class/音乐'},
-                    {'n': '脫口秀', 'v': '/class/脱口秀'}
+                {'key': 'type2', 'name': '剧情', 'value': [
+                    {'n': '全部', 'v': ''}, {'n': '真人秀', 'v': '真人秀'}, {'n': '音樂', 'v': '音乐'},
+                    {'n': '脫口秀', 'v': '脱口秀'}
                 ]},
                 {'key': 'year', 'name': '年份', 'value': years},
-                {'key': 'by', 'name': '排序', 'value': sort_options}
+                {'key': 'sort', 'name': '排序', 'value': sort_options}
             ],
             '88': [
-                {'key': 'type', 'name': '类型', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '喜剧', 'v': '/type/100'}, {'n': '古裝', 'v': '/type/96'},
-                    {'n': '劇情', 'v': '/type/94'}, {'n': '奇幻', 'v': '/type/99'}, {'n': '爱情', 'v': '/type/95'},
-                    {'n': '悬疑', 'v': '/type/97'}, {'n': '惊悚', 'v': '/type/98'}
-                ]},
-                {'key': 'class', 'name': '剧情', 'value': [
-                    {'n': '全部', 'v': ''}, {'n': '逆襲', 'v': '/class/逆袭'}, {'n': '甜寵', 'v': '/class/甜宠'},
-                    {'n': '虐戀', 'v': '/class/虐恋'}, {'n': '穿越', 'v': '/class/穿越'}, {'n': '重生', 'v': '/class/重生'},
-                    {'n': '劇情', 'v': '/class/剧情'}, {'n': '科幻', 'v': '/class/科幻'}, {'n': '武俠', 'v': '/class/武侠'},
-                    {'n': '愛情', 'v': '/class/爱情'}, {'n': '動作', 'v': '/class/动作'}, {'n': '戰爭', 'v': '/class/战争'},
-                    {'n': '冒險', 'v': '/class/冒险'}, {'n': '其他', 'v': '/class/其他'}
+                {'key': 'type2', 'name': '类型', 'value': [
+                    {'n': '全部', 'v': ''}, {'n': '喜剧', 'v': '100'}, {'n': '古裝', 'v': '96'},
+                    {'n': '劇情', 'v': '94'}, {'n': '奇幻', 'v': '99'}, {'n': '爱情', 'v': '95'},
+                    {'n': '悬疑', 'v': '97'}, {'n': '惊悚', 'v': '98'}
                 ]},
                 {'key': 'year', 'name': '年份', 'value': years},
-                {'key': 'by', 'name': '排序', 'value': sort_options}
+                {'key': 'sort', 'name': '排序', 'value': sort_options}
             ]
         }
 
@@ -227,16 +220,24 @@ class Spider(Spider):
             return {'list': []}
 
     def categoryContent(self, cid, page, filter, ext):
-        # 1. 建立基礎參數字典，並合併前端傳入的 ext 篩選條件
-        params = {'pageNum': page, 'pageSize': 24, 'type1': cid}
+        params = {
+            'pageNum': page,
+            'pageSize': 24,
+            'type1': cid
+        }
+        
         if ext and isinstance(ext, dict):
             for k, v in ext.items():
-                if v:  # 過濾掉空值（如「全部」選項通常為空字串）
+                if v:
                     params[k] = v
+                    # 若有選擇排序，自動補上 API 所需的 sortBy=1
+                    if k == 'sort':
+                        params['sortBy'] = '1'
 
-        # 2. 依 key 排序組合成 query（確保 _get_api_headers 的 sign 簽名驗證通過）
+        # 依 key 字母順序排列組合成 query（確保簽名計算正確）
         query = "&".join(f"{k}={params[k]}" for k in sorted(params.keys()))
         h = self._get_api_headers(query)
+        
         try:
             url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
             res = self.session.get(url, headers=h, timeout=4).json()
@@ -244,6 +245,7 @@ class Spider(Spider):
             return {'list': self._parse_vod_list(data_list), 'page': page}
         except Exception:
             return {'list': [], 'page': page}
+
 
     def detailContent(self, did):
         ids = did[0]
