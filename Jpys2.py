@@ -244,7 +244,7 @@ class Spider(Spider):
             for k, v in ext.items():
                 if v:
                     # 關鍵修正：金牌影院 API 的劇情標籤參數名為 vodClass
-                    api_key = 'vodClass' if k == 'class' else k
+                    api_key = 'tag' if k == 'class' else k
                     params[api_key] = str(v)
                     if k == 'sort':
                         params['sortBy'] = '1'
