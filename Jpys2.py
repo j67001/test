@@ -8,7 +8,6 @@ import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from urllib.parse import quote
 
 try:
     from base.spider import Spider
@@ -202,18 +201,6 @@ class Spider(Spider):
             for i in data_list if i.get('vodId')
         ]
 
-    def homeContent(self, filter):
-        return {
-            'class': [
-                {'type_id': '1', 'type_name': '电影'},
-                {'type_id': '2', 'type_name': '电视剧'},
-                {'type_id': '3', 'type_name': '综艺'},
-                {'type_id': '4', 'type_name': '动漫'},
-                {'type_id': '88', 'type_name': '短剧'}
-            ],
-            'filters': self.get_filters()
-        }
-
     def homeVideoContent(self):
         try:
             h = self._get_api_headers('')
@@ -227,36 +214,11 @@ class Spider(Spider):
             return {'list': []}
 
     def categoryContent(self, cid, page, filter, ext):
-        params = {
-            'pageNum': str(page),
-            'pageSize': '24',
-            'type1': str(cid)
-        }
-
-        # 相容 ext 為字串的情況
-        if isinstance(ext, str) and ext:
-            try:
-                ext = json.loads(ext)
-            except Exception:
-                ext = {}
-
-        if ext and isinstance(ext, dict):
-            for k, v in ext.items():
-                if v:
-                    params[k] = str(v)
-                    if k == 'sort':
-                        params['sortBy'] = '1'
-
-        # 1. 計算簽名用（必須使用原始未編碼字元，且按字母排序）
-        sorted_keys = sorted(params.keys())
-        sign_query = "&".join(f"{k}={params[k]}" for k in sorted_keys)
-        h = self._get_api_headers(sign_query)
-
-        # 2. 實際發送請求用（對參數值進行 URL 編碼，避免中文參數失效）
-        req_query = "&".join(f"{k}={quote(params[k])}" for k in sorted_keys)
-
+        # 依據網站實際 API 參數調整（常見為 type1, area, year, lang, sort 等）
+        query = f"pageNum={page}&pageSize=24&type1={cid}"
+        h = self._get_api_headers(query)
         try:
-            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{req_query}"
+            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
             res = self.session.get(url, headers=h, timeout=4).json()
             data_list = res.get('data', {}).get('list', [])
             return {'list': self._parse_vod_list(data_list), 'page': page}
