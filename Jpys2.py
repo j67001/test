@@ -290,18 +290,39 @@ class Spider(Spider):
         try:
             res = requests.get(url, headers=h, timeout=10)
             res.encoding = 'utf-8'
-            # 兼容多種 JSON 呈現格式
-            match = re.search(r'\\"list\\":\s*(\[.*?\])', res.text) or re.search(r'"list":\s*(\[.*?\])', res.text)
+            text = res.text
+
+            # 定位 "list": 或 \"list\": 的起始位置
+            match = re.search(r'(?:\\?"list\\?")\s*:\s*\[', text)
             if match:
-                content = match.group(1).replace('\\"', '"')
-                data_list = json.loads(content)
-                for i in data_list:
-                    video_list.append({
-                        'vod_id': i.get('vodId'),
-                        'vod_name': i.get('vodName'),
-                        'vod_pic': i.get('vodPic'),
-                        'vod_remarks': i.get('vodVersion') if i.get('typeId1') == 1 else i.get('vodRemarks', '')
-                    })
+                start_idx = match.end() - 1  # 指向 '[' 的位置
+                bracket_count = 0
+                end_idx = -1
+
+                # 透過計算中括號層級，精準找到對應的閉合 ']'
+                for idx in range(start_idx, len(text)):
+                    if text[idx] == '[':
+                        bracket_count += 1
+                    elif text[idx] == ']':
+                        bracket_count -= 1
+                        if bracket_count == 0:
+                            end_idx = idx + 1
+                            break
+
+                if end_idx != -1:
+                    raw_json = text[start_idx:end_idx]
+                    # 處理 Next.js 雙重轉義字元
+                    if '\\"' in raw_json:
+                        raw_json = raw_json.encode('utf-8').decode('unicode_escape')
+                    
+                    data_list = json.loads(raw_json)
+                    for i in data_list:
+                        video_list.append({
+                            'vod_id': i.get('vodId'),
+                            'vod_name': i.get('vodName'),
+                            'vod_pic': i.get('vodPic'),
+                            'vod_remarks': i.get('vodVersion') if str(i.get('typeId1')) == '1' else i.get('vodRemarks', '')
+                        })
         except Exception as e:
             print(f"Category Error: {e}")
         return {'list': video_list, 'page': page}
