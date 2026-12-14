@@ -176,7 +176,6 @@ class Spider(Spider):
             ]
         }
 
-        
     def format_remarks(self, item):
         if str(item.get('typeId1')) == '1':
             status = str(item.get('vodVersion') or '').strip()
@@ -209,6 +208,18 @@ class Spider(Spider):
             }
             for i in data_list if i.get('vodId')
         ]
+
+    def homeContent(self, filter):
+        return {
+            'class': [
+                {'type_id': '1', 'type_name': '电影'},
+                {'type_id': '2', 'type_name': '电视剧'},
+                {'type_id': '3', 'type_name': '综艺'},
+                {'type_id': '4', 'type_name': '动漫'},
+                {'type_id': '88', 'type_name': '短剧'}
+            ],
+            'filters': self.get_filters()
+        }
 
     def homeVideoContent(self):
         try:
@@ -248,7 +259,6 @@ class Spider(Spider):
             return {'list': self._parse_vod_list(data_list), 'page': page}
         except Exception:
             return {'list': [], 'page': page}
-
 
     def detailContent(self, did):
         ids = did[0]
