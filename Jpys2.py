@@ -389,13 +389,24 @@ class Spider(Spider):
         data = pid.split('/')
         _id, _nid = data[0], data[1]
         t = str(int(time.time() * 1000))
-        sign = self.get_sign(f'id={_id}&nid={_nid}&key={self.api_key}&t={t}')
+        # 注意：若 URL 加上 clientType=1，簽名參數通常也需要按字母順序加入 clientType=1
+        sign = self.get_sign(f'clientType=1&id={_id}&nid={_nid}&key={self.api_key}&t={t}')
         h = {"User-Agent": self.ua, 'referer': self.home_url, 't': t, 'sign': sign}
         try:
-            res = requests.get(f'{self.home_url}/api/mw-movie/anonymous/v2/video/episode/url?id={_id}&nid={_nid}', headers=h)
-            play_url = res.json()['data']['list'][0]['url']
-            return {"url": play_url, "header": {"User-Agent": self.ua}, "parse": 0}
-        except:
+            url = f'{self.home_url}/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id={_id}&nid={_nid}'
+            res = requests.get(url, headers=h).json()
+            
+            urls = []
+            for item in res.get('data', {}).get('list', []):
+                urls.append(item['resolutionName'])
+                urls.append(item['url'])
+                
+            return {
+                "url": urls, 
+                "header": {"User-Agent": self.ua, "Referer": self.home_url}, 
+                "parse": 0
+            }
+        except Exception as e:
             return {"url": self.error_url, "parse": 0}
 
     def isVideoFormat(self, url): pass
