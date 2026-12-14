@@ -109,7 +109,7 @@
 {"key": "金牌_py3","name": "💮文采3","type": 3,"api": "https://github.com/j67001/test/raw/main/Jpys2.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "金牌_py4","name": "💮文采4","type": 3,"api": "https://github.com/j67001/test/raw/main/Jpys4.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "金牌_Qjs2","name": "💮文采5","type": 3,"api": "https://github.com/j67001/test/raw/main/JpysQ2.js","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-{"key": "WexAiGuLu","name": "💥咕噜","type": 3,"api": "csp_WexAiGuLuGuard","jar":"http://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg","searchable": 1,"quickSearch": 1,"changeable": 0},
+//{"key": "WexAiGuLu","name": "💥咕噜","type": 3,"api": "csp_WexAiGuLuGuard","jar":"http://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg","searchable": 1,"quickSearch": 1,"changeable": 0},
 {
     "key": "咕噜",
     "name": "💥咕噜3",
