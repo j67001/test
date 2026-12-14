@@ -227,8 +227,15 @@ class Spider(Spider):
             return {'list': []}
 
     def categoryContent(self, cid, page, filter, ext):
-        # 依據網站實際 API 參數調整（常見為 type1, area, year, lang, sort 等）
-        query = f"pageNum={page}&pageSize=24&type1={cid}"
+        # 1. 建立基礎參數字典，並合併前端傳入的 ext 篩選條件
+        params = {'pageNum': page, 'pageSize': 24, 'type1': cid}
+        if ext and isinstance(ext, dict):
+            for k, v in ext.items():
+                if v:  # 過濾掉空值（如「全部」選項通常為空字串）
+                    params[k] = v
+
+        # 2. 依 key 排序組合成 query（確保 _get_api_headers 的 sign 簽名驗證通過）
+        query = "&".join(f"{k}={params[k]}" for k in sorted(params.keys()))
         h = self._get_api_headers(query)
         try:
             url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
