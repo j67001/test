@@ -8,6 +8,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+from urllib.parse import quote
 
 try:
     from base.spider import Spider
@@ -34,20 +35,55 @@ class Spider(Spider):
         self.error_url = "https://sf1-cdn-tos.huoshanstatic.com/obj/media-fe/xgplayer_doc_video/mp4/xgplayer-demo-720p.mp4"
         self.api_key = "cb808529bae6b6be45ecfab29a4889bc"
 
-        # 核心加速點 1：建立全局 Session 並配置連線池與自動重試
         self.session = requests.Session()
-        retry_strategy = Retry(
-            total=2,
-            backoff_factor=0.3,
-            status_forcelist=[429, 500, 502, 503, 504]
-        )
-        adapter = HTTPAdapter(pool_connections=10, pool_maxsize=20, max_retries=retry_strategy)
+        # 優化 1：降低重試次數與退避時間，避免失效節點拖垮速度
+        retry_strategy = Retry(total=1, backoff_factor=0.1, status_forcelist=[500, 502, 503, 504])
+        adapter = HTTPAdapter(pool_connections=15, pool_maxsize=30, max_retries=retry_strategy)
         self.session.mount("http://", adapter)
         self.session.mount("https://", adapter)
         self.session.headers.update({"User-Agent": self.ua})
 
-        # 核心加速點 2：併發測速，自動選定最快的可用域名
-        self.home_url = self._get_fastest_url()
+        self._home_cache = None
+        # 優化 2：賽馬模式，測速同時直接抓首頁資料
+        self.home_url = self._race_and_preload()
+
+    def _race_and_preload(self):
+        t = str(int(time.time() * 1000))
+        sign = self.get_sign(f'key={self.api_key}&t={t}')
+
+        def fetch_home(url):
+            try:
+                headers = {'Referer': url, 't': t, 'sign': sign}
+                res = self.session.get(
+                    f'{url}/api/mw-movie/anonymous/home/hotSearch',
+                    headers=headers,
+                    timeout=1.8  # 縮短超時時間，只取反應極快的節點
+                )
+                if res.status_code == 200:
+                    data = res.json().get('data', [])
+                    if data:
+                        return url, data
+            except Exception:
+                pass
+            return None
+
+        # 優化 3：不使用 with 語法，拿到第一個有效結果立刻 return，背景執行緒不阻塞主程式
+        executor = ThreadPoolExecutor(max_workers=len(self.url_list))
+        futures = [executor.submit(fetch_home, u) for u in self.url_list]
+        try:
+            for future in as_completed(futures, timeout=2.0):
+                res = future.result()
+                if res:
+                    fastest_url, home_data = res
+                    self._home_cache = self._parse_vod_list(home_data)
+                    executor.shutdown(wait=False)
+                    return fastest_url
+        except Exception:
+            pass
+
+        executor.shutdown(wait=False)
+        return random.choice(self.url_list)
+
 
     def _get_fastest_url(self):
         def check_url(url):
@@ -201,7 +237,7 @@ class Spider(Spider):
             for i in data_list if i.get('vodId')
         ]
 
-     def homeContent(self, filter):
+    def homeContent(self, filter):
         return {
             'class': [
                 {'type_id': '1', 'type_name': '电影'},
@@ -214,23 +250,56 @@ class Spider(Spider):
         }
 
     def homeVideoContent(self):
+        # 若初始化時已透過賽馬預載成功，直接秒開回傳
+        if self._home_cache:
+            data = self._home_cache
+            self._home_cache = None  # 用完即清，確保下次手動重新整理時會抓最新資料
+            return {'list': data}
+
         try:
-            h = self._get_api_headers('')
-            # 修正空參數簽名格式 (接續上一段的 try 區塊)
-            t = h['t']
-            h['sign'] = self.get_sign(f'key={self.api_key}&t={t}')
-            res = self.session.get(f'{self.home_url}/api/mw-movie/anonymous/home/hotSearch', headers=h, timeout=5)
+            t = str(int(time.time() * 1000))
+            h = {
+                'Referer': self.home_url,
+                't': t,
+                'sign': self.get_sign(f'key={self.api_key}&t={t}')
+            }
+            res = self.session.get(f'{self.home_url}/api/mw-movie/anonymous/home/hotSearch', headers=h, timeout=4)
             data_list = res.json().get('data', [])
             return {'list': self._parse_vod_list(data_list)}
         except Exception:
             return {'list': []}
 
     def categoryContent(self, cid, page, filter, ext):
-        # 依據網站實際 API 參數調整（常見為 type1, area, year, lang, sort 等）
-        query = f"pageNum={page}&pageSize=24&type1={cid}"
-        h = self._get_api_headers(query)
+        params = {
+            'pageNum': str(page),
+            'pageSize': '24',
+            'type1': str(cid)
+        }
+
+        # 相容 ext 為字串的情況
+        if isinstance(ext, str) and ext:
+            try:
+                ext = json.loads(ext)
+            except Exception:
+                ext = {}
+
+        if ext and isinstance(ext, dict):
+            for k, v in ext.items():
+                if v:
+                    params[k] = str(v)
+                    if k == 'sort':
+                        params['sortBy'] = '1'
+
+        # 1. 計算簽名用（必須使用原始未編碼字元，且按字母排序）
+        sorted_keys = sorted(params.keys())
+        sign_query = "&".join(f"{k}={params[k]}" for k in sorted_keys)
+        h = self._get_api_headers(sign_query)
+
+        # 2. 實際發送請求用（對參數值進行 URL 編碼，避免中文參數失效）
+        req_query = "&".join(f"{k}={quote(params[k])}" for k in sorted_keys)
+
         try:
-            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
+            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{req_query}"
             res = self.session.get(url, headers=h, timeout=4).json()
             data_list = res.get('data', {}).get('list', [])
             return {'list': self._parse_vod_list(data_list), 'page': page}
