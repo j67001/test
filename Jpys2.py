@@ -227,24 +227,16 @@ class Spider(Spider):
             return {'list': []}
 
     def categoryContent(self, cid, page, filter, ext):
-        video_list = []
-        params = "".join(ext.get(key, "") for key in ['type', 'class', 'area', 'year', 'lang', 'by'])
-        url = f"{self.home_url}/vod/show/id/{cid}{params}/page/{page}"
+        # 依據網站實際 API 參數調整（常見為 type1, area, year, lang, sort 等）
+        query = f"pageNum={page}&pageSize=24&type1={cid}"
+        h = self._get_api_headers(query)
         try:
-            # 核心加速點 3 & 4：使用 Session 連線池與快速 JSON 解碼取代逐字元迴圈
-            res = self.session.get(url, headers={"Referer": self.home_url}, timeout=6)
-            res.encoding = 'utf-8'
-            text = res.text
-            match = re.search(r'(?:\\?"list\\?")\s*:\s*(\[\{.*?\}\])', text)
-            if match:
-                raw_json = match.group(1)
-                if '\\"' in raw_json:
-                    raw_json = raw_json.replace('\\\\', '\\').replace('\\"', '"')
-                data_list = json.loads(raw_json)
-                video_list = self._parse_vod_list(data_list)
-        except Exception as e:
-            print(f"Category Error: {e}")
-        return {'list': video_list, 'page': page}
+            url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query}"
+            res = self.session.get(url, headers=h, timeout=4).json()
+            data_list = res.get('data', {}).get('list', [])
+            return {'list': self._parse_vod_list(data_list), 'page': page}
+        except Exception:
+            return {'list': [], 'page': page}
 
     def detailContent(self, did):
         ids = did[0]
