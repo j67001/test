@@ -116,9 +116,9 @@ class Spider(Spider):
                    {'n': '其他', 'v': '/lang/其他'}]},
         {'key': 'by',
          'name': '排序',
-         'value': [{'n': '上映时间', 'v': '/sortType/1/sortOrder/0'},
-                   {'n': '人气高低', 'v': '/sortType/3/sortOrder/0'},
-                   {'n': '评分高低', 'v': '/sortType/4/sortOrder/0'}]}
+         'value': [{'n': '上映时间', 'v': '/sort/1/sortBy/1'},
+                   {'n': '人气高低', 'v': '/sort/3/sortBy/1'},
+                   {'n': '评分高低', 'v': '/sort/4/sortBy/1'}]}
     ],
 
     '2': [
@@ -168,10 +168,10 @@ class Spider(Spider):
                    {'n': '其他', 'v': '/lang/其他'}]},
         {'key': 'by',
          'name': '排序',
-         'value': [{'n': '最近更新', 'v': '/sortType/1/sortOrder/0'},
-                   {'n': '添加时间', 'v': '/sortType/2/sortOrder/0'},
-                   {'n': '人气高低', 'v': '/sortType/3/sortOrder/0'},
-                   {'n': '评分高低', 'v': '/sortType/4/sortOrder/0'}]}
+         'value': [{'n': '最近更新', 'v': '/sort/1/sortBy/1'},
+                   {'n': '添加时间', 'v': '/sort/2/sortBy/1'},
+                   {'n': '人气高低', 'v': '/sort/3/sortBy/1'},
+                   {'n': '评分高低', 'v': '/sort/4/sortBy/1'}]}
     ],
 
     '3': [
@@ -210,10 +210,10 @@ class Spider(Spider):
                    {'n': '其他', 'v': '/lang/其他'}]},
         {'key': 'by',
          'name': '排序',
-         'value': [{'n': '最近更新', 'v': '/sortType/1/sortOrder/0'},
-                   {'n': '添加时间', 'v': '/sortType/2/sortOrder/0'},
-                   {'n': '人气高低', 'v': '/sortType/3/sortOrder/0'},
-                   {'n': '评分高低', 'v': '/sortType/4/sortOrder/0'}]}
+         'value': [{'n': '最近更新', 'v': '/sort/1/sortBy/1'},
+                   {'n': '添加时间', 'v': '/sort/2/sortBy/1'},
+                   {'n': '人气高低', 'v': '/sort/3/sortBy/1'},
+                   {'n': '评分高低', 'v': '/sort/4/sortBy/1'}]}
     ],
     '4': [
         {'key': 'type',
@@ -250,10 +250,10 @@ class Spider(Spider):
                    {'n': '其他', 'v': '/lang/其他'}]},
         {'key': 'by',
          'name': '排序',
-         'value': [{'n': '最近更新', 'v': '/sortType/1/sortOrder/0'},
-                   {'n': '添加时间', 'v': '/sortType/2/sortOrder/0'},
-                   {'n': '人气高低', 'v': '/sortType/3/sortOrder/0'},
-                   {'n': '评分高低', 'v': '/sortType/4/sortOrder/0'}]}
+         'value': [{'n': '最近更新', 'v': '/sort/1/sortBy/1'},
+                   {'n': '添加时间', 'v': '/sort/2/sortBy/1'},
+                   {'n': '人气高低', 'v': '/sort/3/sortBy/1'},
+                   {'n': '评分高低', 'v': '/sort/4/sortBy/1'}]}
     ]
         }
         return filter_dict
