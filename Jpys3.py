@@ -131,25 +131,46 @@ class Spider(Spider):
         return {'list': self.normalize_list(raw_list)}
 
     def categoryContent(self, cid, page, filter, ext):
+        if isinstance(ext, str) and ext:
+            try:
+                import json
+                ext = json.loads(ext)
+            except Exception:
+                ext = {}
+
         params = {
             'area': ext.get('area', ''),
-            'filterStatus': '1',
             'lang': ext.get('lang', ''),
             'pageNum': str(page),
-            'pageSize': '30',
-            'sort': ext.get('sort', '1'),
-            'sortBy': '1',
+            'pageSize': '24',
             'type': ext.get('type', ''),
             'type1': str(cid),
             'v_class': ext.get('v_class', ''),
             'year': ext.get('year', '')
         }
+        
+        if ext.get('sort'):
+            params['sort'] = ext.get('sort')
+            params['sortBy'] = '1'
+
         try:
-            query_str = '&'.join([f"{k}={v}" for k, v in params.items() if v != ''])
+            # 確保按鍵名排序並過濾空值，避免簽名與網址參數順序不一致
+            clean_params = {k: str(v) for k, v in sorted(params.items()) if v is not None and v != ''}
+            query_str = '&'.join([f"{k}={v}" for k, v in clean_params.items()])
             url = f"{self.home_url}/api/mw-movie/anonymous/video/list?{query_str}"
-            res = requests.get(url, headers=self.get_headers(params), timeout=10).json()
-            vod_list = self.normalize_list(res.get('data', {}).get('list', []))
-            return {'list': vod_list, 'page': int(page), 'pagecount': 9999, 'limit': 90, 'total': 999999}
+            
+            res = requests.get(url, headers=self.get_headers(clean_params), timeout=10).json()
+            data = res.get('data', {})
+            vod_list = self.normalize_list(data.get('list', []))
+            total = int(data.get('total', 9999))
+            
+            return {
+                'list': vod_list,
+                'page': int(page),
+                'pagecount': (total + 23) // 24,
+                'limit': 24,
+                'total': total
+            }
         except Exception as e:
             print(f"Category Error: {e}")
             return {'list': [], 'page': int(page)}
