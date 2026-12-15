@@ -7,11 +7,6 @@
 
 "lives":[
   {
-  "name": "543",
-  "url": "https://iptv543.com/bbb.php",
-  "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-  "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },{
   "name":"ubtv",  "url":"https://github.com/j67001/test/raw/main/ip.swf",
   "boot":"true",  "playerType":2,
   "ua": "okhttp/4.12.0",
