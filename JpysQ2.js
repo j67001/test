@@ -248,7 +248,7 @@ async function homeVod() {
 async function category(tid, pg, _, ext = {}) {
     const params = {
         area: ext.area || '',
-        filterStatus: "1",
+        filterStatus: "",
         lang: ext.lang || '',
         pageNum: pg,
         pageSize: "30",
