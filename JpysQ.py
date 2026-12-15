@@ -89,7 +89,8 @@ class Spider(Spider):
         try:
             c_res = requests.get(f"{self.home_url}/api/mw-movie/anonymous/get/filer/type", headers=self.get_headers(), timeout=8).json()
             for k in c_res.get('data', []):
-                classes.append({'type_name': k.get('typeName'), 'type_id': str(k.get('typeId'))})
+                if k.get('typeName') not in ('体育直播', '體育直播'):
+                    classes.append({'type_name': k.get('typeName'), 'type_id': str(k.get('typeId'))})
 
             f_res = requests.get(f"{self.home_url}/api/mw-movie/anonymous/v1/get/filer/list", headers=self.get_headers(), timeout=8).json()
             f_data = f_res.get('data', {})
