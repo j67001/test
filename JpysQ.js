@@ -81,7 +81,9 @@ async function home() {
     reqSafe(`${currentHost}/api/mw-movie/anonymous/get/filer/type`, { headers: getHeaders() }),
     reqSafe(`${currentHost}/api/mw-movie/anonymous/v1/get/filer/list`, { headers: getHeaders() })
   ]);
-  const classes = (cRes.data || []).map(k => ({ type_name: k.typeName, type_id: k.typeId.toString() }));
+const classes = (cRes.data || [])
+  .filter(k => k.typeName !== '体育直播' && k.typeName !== '體育直播')
+  .map(k => ({ type_name: k.typeName, type_id: k.typeId.toString() }));
   const filters = {};
   const baseSort = [ {n: "最近更新", v: "1"},{n: "添加时间", v: "2"}, { n: "人气高低", v: "3" }, { n: "评分高低", v: "4" }];
   for (const [tid, d] of Object.entries(fRes.data || {})) {
