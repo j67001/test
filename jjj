@@ -104,11 +104,6 @@
 "分类url": "https://www.kubb.tv/list/{cateId}?page={catePg}",
 "分类": "電影$movie#電視劇$drama#動漫$anime#綜藝$variety#短劇$short"
 }},
-{"key": "金牌_Qjs","name": "💮文采1","type": 3,"api": "https://github.com/j67001/test/raw/main/JpysQ.js","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-{"key": "金牌_py2","name": "💮文采2","type": 3,"api": "https://github.com/j67001/test/raw/main/JpysQ.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-{"key": "金牌_py3","name": "💮文采3","type": 3,"api": "https://github.com/j67001/test/raw/main/Jpys2.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-{"key": "金牌_py4","name": "💮文采4","type": 3,"api": "https://github.com/j67001/test/raw/main/Jpys4.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-{"key": "金牌_Qjs2","name": "💮文采5","type": 3,"api": "https://github.com/j67001/test/raw/main/JpysQ2.js","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 //{"key": "WexAiGuLu","name": "💥咕噜","type": 3,"api": "csp_WexAiGuLuGuard","jar":"http://oss4liview.moji.com/thd_file/2026/12/05/a05377bbe4c01194334e5c49c462436b.jpg","searchable": 1,"quickSearch": 1,"changeable": 0},
 {
     "key": "咕噜",
@@ -124,41 +119,6 @@
     "api": "https://github.com/hjcmx/c/raw/main/py/apiv139咕噜1080p.py",
     "searchable":1,"quickSearch":1,"filterable":1
 },
-        {
-            "key": "Gulu",
-            "name": "G4K",
-            "type": 3,
-            "api": "csp_Gulu",
-            "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261214/exfc/0X0/easy12.14.png",
-            "searchable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "Easy-EmbyJS",
-            "name": "E4K",
-            "type": 3,
-            "api": "https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/Emby-Easy.js",
-            "searchable": 1,
-            "changeable": 1,
-            "quickSearch": 1,
-            "filterable": 1
-        },
-        {
-            "key": "BZ99",
-            "name": "B4K",
-            "type": 3,
-            "api": "csp_App99",
-            "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261214/exfc/0X0/easy12.14.png",
-            "ext": {
-                "host": "http://103.217.190.91:19987/app/bn",
-                "versionName": "3.5.8",
-                "name": "半日闲",
-                "package": "com.yf.lelian",
-                "buildNumber": "2001",
-                "buildSignature": "A40DA80A59D170CAA950CF15C18C454D47A39B26989D8B640ECD745BA71BF5DC"
-            }
-        },
     {
       "key": "hongguo",
       "name": "🍅红果短剧·榜单",
