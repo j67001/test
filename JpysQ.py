@@ -79,6 +79,7 @@ class Spider(Spider):
                 'vod_id': str(i.get('vodId', '')),
                 'vod_name': i.get('vodName', ''),
                 'vod_pic': i.get('vodPic', ''),
+                # 'vod_year': str(i.get('vodPubdate') or '').strip().replace('-', '')[2:],
                 'vod_remarks': self.format_remarks(i)
             })
         return vod_list
