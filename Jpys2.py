@@ -233,8 +233,7 @@ class Spider(Spider):
                 'vod_name': i.get('vodName'),
                 'vod_pic': i.get('vodPic'),
                 # 'vod_year': str(i.get('vodPubdate') or '')[:4].translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')),
-                # 'vod_year': str(i.get('vodPubdate') or '').strip().translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')),
-                'vod_year': f"<small>{str(i.get('vodPubdate') or '').strip()}</small>",
+                'vod_year': str(i.get('vodPubdate') or '').strip().replace('-', '').translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')),
                 'vod_remarks': self.format_remarks(i)
             }
             for i in data_list if i.get('vodId')
