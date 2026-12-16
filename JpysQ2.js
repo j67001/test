@@ -117,6 +117,9 @@ const normalizeVodList = list => (list || []).map(item => {
   for (const [k, v] of Object.entries(item || {})) {
     if (v != null) res[normalizeFieldName(k)] = v;
   }
+  // --- 新增：左上角顯示上映時間 (去掉 '-'、取261217) ---
+  const rawPubdate = String(item.vodPubdate || '').trim();
+  if (rawPubdate) { res['vod_year'] = rawPubdate.replace(/-/g, '').slice(2, 8); }    // 直接取索引 2 到 8（共 6 碼），兼具去前 2 碼與防時間溢出的效果
 
   const status = String(item.vodRemarks || item.remarks || item.vodSerial || item.serial || item.msg || '').trim();
   const rawScore = item.vodDoubanScore ?? item.vodScore ?? item.score ?? '';
