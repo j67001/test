@@ -191,7 +191,7 @@ class Spider(Spider):
                 'vod_name': data.get('vodName', ''),
                 'vod_remarks': self.format_remarks(data),
                 'vod_year': data.get('vodYear', ''),
-                'vod_area': data.get('vodArea', ''),
+                'vod_area': (data.get('vodArea') or '').replace('中国', ''),
                 'vod_actor': data.get('vodActor', ''),
                 'vod_director': data.get('vodDirector', ''),
                 'vod_content': data.get('vodContent', ''),
