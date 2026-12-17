@@ -121,17 +121,12 @@ const normalizeVodList = list => (list || []).map(item => {
   //const rawPubdate = String(item.vodPubdate || '').trim();
   //if (rawPubdate) { res['vod_year'] = rawPubdate.replace(/-/g, '').slice(2, 8); }    // 直接取索引 2 到 8（共 6 碼），兼具去前 2 碼與防時間溢出的效果
 
-  const status = String(item.vodRemarks || item.remarks || item.vodSerial || item.serial || item.msg || '').trim();
+  const key = String(item.typeId1) === '1' ? 'vodVersion' : 'vodRemarks';
+  const status = String(item[key] || '').trim();
   const rawScore = item.vodDoubanScore ?? item.vodScore ?? item.score ?? '';
   const score = (rawScore !== '' && rawScore !== 0 && rawScore !== '0' && rawScore !== '0.0') ? String(rawScore).trim() : '';
 
-  if (status && score) {
-    res['vod_remarks'] = `${status} ✨ ${score}`;
-  } else if (score) {
-    res['vod_remarks'] = `✨ ${score}`;
-  } else {
-    res['vod_remarks'] = status;
-  }
+  res['vod_remarks'] = `${status} ✨ ${score}`;
 
   return res;
 });
