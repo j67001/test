@@ -63,12 +63,11 @@ class Spider(Spider):
             if tid == '1':
                 del current_sort_values[0]
             filters[tid] = [
-                {"key": "type", "name": "类型",
-                 "value": [{"n": i["itemText"], "v": i["itemValue"]} for i in d["typeList"]]},
+                *([] if str(tid) != '88' else [{"key": "type", "name": "类型",
+                                                 "value": [{"n": i["itemText"], "v": i["itemValue"]} for i in d["typeList"]]}]),
 
-                *([] if not d["plotList"] else [{"key": "v_class", "name": "剧情",
-                                                 "value": [{"n": i["itemText"], "v": i["itemText"]}
-                                                           for i in d["plotList"]]}]),
+                {"key": "v_class", "name": "剧情",
+                 "value": [{"n": i["itemText"], "v": i["itemText"]} for i in d["plotList"]]},
 
                 {"key": "area", "name": "地区",
                  "value": [{"n": i["itemText"].replace('中国', ''), "v": i["itemText"]} for i in d["districtList"]]},
