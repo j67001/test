@@ -117,7 +117,7 @@ async function homeVod() {
 async function category(tid, pg, _, ext = {}) {
   const params = {
     area: ext.area || '',
-    filterStatus: "",
+    filterStatus: "",    // "1" 造成影片部分缺失
     lang: ext.lang || '',
     pageNum: pg,
     pageSize: "30",
