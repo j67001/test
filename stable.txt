@@ -8,7 +8,7 @@
     "minSupportedCode":  0,
     "apks":  {
                  "arm32":  {
-                               "url":  "https://files.catbox.moe/b9x8ua.apk",
+                               "url":  "https://files.catbox.moe/vuo8kv.apk",
                            }
              }
 }
