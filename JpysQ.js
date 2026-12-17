@@ -36,28 +36,15 @@ const normalizeVodList = list => (list || []).map(item => {
   for (const [k, v] of Object.entries(item || {})) {
     if (v != null) res[normalizeFieldName(k)] = v;
   }
-
-
-// --- 開始處理副標題 (vod_remarks) ---
-  // 假設 API 回傳的原始欄位中：
-  // "remarks" 或 "vodRemarks" 通常代表更新狀態 (如：37全)
+  // --- 開始處理副標題 ---
+  // "vodVersion" 或 "vodRemarks" 通常代表影片版本或更新狀態 (如：藍光 或 37全)
   // "score" 或 "vodScore" 代表評分 (如：5.5)
-  
   // 相容多種狀態與評分欄位名稱，確保電視劇集數與評分不遺漏
-  const status = String(item.vodRemarks || item.remarks || item.vodSerial || item.serial || item.msg || '').trim();
+  const key = String(item.typeId1) === '1' ? 'vodVersion' : 'vodRemarks';
+  const status = String(item[key] || '').trim();
   const rawScore = item.vodDoubanScore ?? item.vodScore ?? item.score ?? '';
   const score = (rawScore !== '' && rawScore !== 0 && rawScore !== '0' && rawScore !== '0.0') ? String(rawScore).trim() : '';
-
-  
-  // 模擬 XBPQ 的 <div>&&</div>+✨+score\">&&</div> 效果
-  if (status && score) {
-    res['vod_remarks'] = `${status} ✨ ${score}`;
-  } else if (score) {
-    res['vod_remarks'] = `✨ ${score}`;
-  } else {
-    res['vod_remarks'] = status;
-  }
-  // --- 結束處理 ---
+  res['vod_remarks'] = `${status} ✨ ${score}`;
 
   return res;
 });
