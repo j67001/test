@@ -229,11 +229,11 @@ class Spider(Spider):
     def homeContent(self, filter):
         return {
             'class': [
-                {'type_id': '1', 'type_name': '电影'},
-                {'type_id': '2', 'type_name': '电视剧'},
-                {'type_id': '3', 'type_name': '综艺'},
-                {'type_id': '4', 'type_name': '动漫'},
-                {'type_id': '88', 'type_name': '短剧'}
+                {'type_id': '1', 'type_name': '電影'},
+                {'type_id': '2', 'type_name': '電視劇'},
+                {'type_id': '3', 'type_name': '綜藝'},
+                {'type_id': '4', 'type_name': '動漫'},
+                {'type_id': '88', 'type_name': '短劇'}
             ],
             'filters': self.get_filters()
         }
