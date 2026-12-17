@@ -52,6 +52,7 @@ class Spider(Spider):
         classes = []
         filters={}
         for k in cdata['data']:
+            if k.get('typeName') not in ('体育直播', '體育直播'):
             classes.append({
                 'type_name': k['typeName'],
                 'type_id': str(k['typeId']),
