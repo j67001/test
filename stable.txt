@@ -2,7 +2,7 @@
     "schema":  1,
     "channel":  "stable",
     "versionName":  "21.6",
-    "versionCode":  10590,
+    "versionCode":  10591,
     "publishedAt":  "2026-12-17",
     "notes":  "ATV 21.6",
     "minSupportedCode":  0,
