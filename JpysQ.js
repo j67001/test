@@ -133,7 +133,8 @@ async function detail(id) {
   });
   const vod = normalizeVodList([res.data])[0];
   if (!vod) return JSON.stringify({ list: [{ vod_id: id, vod_name: '加载失败', vod_play_url: '' }] });
-  vod.vod_play_from = '金牌影院';
+  vod.vod_area = String(vod.vod_area || '').replace(/中国/g, '');
+  vod.vod_play_from = '金牌';
   const eps = vod.episodelist || [];
   if (eps.length === 0) {
     vod.vod_play_url = `${vod.vod_name}$${id}@@1`;
