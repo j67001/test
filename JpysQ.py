@@ -55,22 +55,14 @@ class Spider(Spider):
         }
 
     def format_remarks(self, item):
-        status = str(
-            item.get('vodRemarks') or 
-            item.get('remarks') or 
-            item.get('vodSerial') or 
-            item.get('serial') or 
-            item.get('msg') or ''
-        ).strip()
+        key = 'vodVersion' if str(item.get('typeId1')) == '1' else 'vodRemarks'
+        status = str(item.get(key) or '').strip()
+
         raw_score = item.get('vodDoubanScore') or item.get('vodScore') or item.get('score') or ''
         score_str = str(raw_score).strip()
-        score = score_str if score_str not in ('', '0', '0.0', 'None') else ''
+        score = score_str if score_str not in ('', '0', '0.0') else ''
 
-        if status and score:
-            return f"{status} ✨ {score}"
-        elif score:
-            return f"✨ {score}"
-        return status
+        return f"{status} ✨ {score}"
 
     def normalize_list(self, data_list):
         vod_list = []
