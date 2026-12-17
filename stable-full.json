@@ -1,0 +1,18 @@
+{
+    "schema": 1,
+    "channel": "stable",
+    "versionName": "21.6",
+    "versionCode": 10591,
+    "publishedAt": "2026-12-18",
+    "notes": "ATV 21.6\n自訂字體修改版",
+    "minSupportedCode": 0,
+    "apks": {
+        "arm32": {
+            "url": "https://files.catbox.moe/vuo8kv.apk"
+        },
+        "arm64": {
+            "url": "https://files.catbox.moe/vuo8kv.apk"
+        }
+    },
+    "mirrors": []
+}
