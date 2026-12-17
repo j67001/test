@@ -221,8 +221,18 @@ class Spider(Spider):
             field = field.replace('type', 'type_')
         return field
 
+    def format_remarks(self, item):
+        key = 'vodVersion' if str(item.get('typeId1')) == '1' else 'vodRemarks'
+        status = str(item.get(key) or '').strip()
+        raw_score = item.get('vodDoubanScore') or item.get('vodScore') or item.get('score') or ''
+        score_str = str(raw_score).strip()
+        score = score_str if score_str not in ('', '0', '0.0') else ''
+        return f"{status} ✨ {score}" if (status and score) else status
+
     def getvod(self, array):
-        return [{self.convert_field_name(k): v for k, v in item.items()} for item in array]
-
-
-
+        vods = []
+        for item in array:
+            vod = {self.convert_field_name(k): v for k, v in item.items()}
+            vod['vod_remarks'] = self.format_remarks(item)
+            vods.append(vod)
+        return vods
