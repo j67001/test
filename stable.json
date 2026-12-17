@@ -1,36 +1,18 @@
 {
-    "schema":  1,
-    "channel":  "stable",
-    "versionName":  "21.6",
-    "versionCode":  10591,
-    "publishedAt":  "2026-12-18",
-    "notes":  "ATV 21.5\n測試",
-    "minSupportedCode":  0,
-    "apks":  {
-                 "arm32":  {
-                               "url":  "https://files.catbox.moe/vuo8kv.apk",
-                               //"sha256":  "ec27316cc61b7b7c57c7a9400ab0ca9881ec6e01d531dd9d98748459c0ccf775",
-                               //"size":  79779176,
-                               "dm":  {
-                                          "p28":  {
-                                                      "url":  "https://github.com/apatan937/ArcaneTV-Releases/releases/download/v21.5/ArcaneTV-21.5-arm32-p28.dm",
-                                                      "sha256":  "f95a56ee7732384d192aa3e784f4538af3354c091c29b20bce53b28bc0261d5b"
-                                                  },
-                                          "p31":  {
-                                                      "url":  "https://github.com/apatan937/ArcaneTV-Releases/releases/download/v21.5/ArcaneTV-21.5-arm32-p31.dm",
-                                                      "sha256":  "6c9d4ea67bd9854db0aa9999c7dd590518e04685d9c517076256d9ee4cb82bfd"
-                                                  }
-                                      }
-                           }
-             },
-    "mirrors":  [
-                    "https://gh-proxy.com/",
-                    "https://gh.acmsz.top/",
-                    "https://cdn.akaere.online/",
-                    "https://ghm.078465.xyz/",
-                    "https://github.tbap.top/",
-                    "https://gh-proxy.org/",
-                    "https://ghfast.top/",
-                    "https://gh.sixyin.com/"
-                ]
+    "schema": 1,
+    "channel": "stable",
+    "versionName": "21.6",
+    "versionCode": 10591,
+    "publishedAt": "2026-12-18",
+    "notes": "ATV 21.6\n自訂字體修改版",
+    "minSupportedCode": 0,
+    "apks": {
+        "arm32": {
+            "url": "https://files.catbox.moe/vuo8kv.apk"
+        },
+        "arm64": {
+            "url": "https://files.catbox.moe/vuo8kv.apk"
+        }
+    },
+    "mirrors": []
 }
