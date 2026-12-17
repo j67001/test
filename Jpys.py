@@ -98,7 +98,7 @@ class Spider(Spider):
 
         params = {
           "area": extend.get('area', ''),
-          "filterStatus": "1",
+          # "filterStatus": "1",
           "lang": extend.get('lang', ''),
           "pageNum": pg,
           "pageSize": "30",
