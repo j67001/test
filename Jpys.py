@@ -53,10 +53,10 @@ class Spider(Spider):
         filters={}
         for k in cdata['data']:
             if k.get('typeName') not in ('体育直播', '體育直播'):
-            classes.append({
-                'type_name': k['typeName'],
-                'type_id': str(k['typeId']),
-            })
+                classes.append({
+                    'type_name': k['typeName'],
+                    'type_id': str(k['typeId']),
+                })
         sort_values = [{"n": "最近更新", "v": "1"},{"n": "添加时间", "v": "2"},{"n": "人气高低", "v": "3"}, {"n": "评分高低", "v": "4"}]
         for tid, d in fdata['data'].items():
             current_sort_values = sort_values.copy()
