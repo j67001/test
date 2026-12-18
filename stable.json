@@ -8,12 +8,12 @@
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://files.catbox.moe/jh1s4l.apk",
+            "url": "https://www.dropbox.com/scl/fi/i3c7y1ljoiyxgnu1uy17t?dl=1",
             "sha256": "93480292bc36abd43e193569bcf6e44e850a2e698d5b55cbc88f3e4711e0bc08"
 
         },
         "arm64": {
-            "url": "https://files.catbox.moe/jh1s4l.apk",
+            "url": "https://www.dropbox.com/scl/fi/i3c7y1ljoiyxgnu1uy17t?dl=1",
             "sha256": "93480292bc36abd43e193569bcf6e44e850a2e698d5b55cbc88f3e4711e0bc08"
         }
     },
