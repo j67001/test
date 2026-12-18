@@ -9,9 +9,12 @@
     "apks": {
         "arm32": {
             "url": "https://files.catbox.moe/vuo8kv.apk"
+            "sha256": "263f637c86dee527d1b7132278ce61ce95508dd6b45692482b7440d9a17acb6c",
+
         },
         "arm64": {
             "url": "https://files.catbox.moe/vuo8kv.apk"
+            "sha256": "263f637c86dee527d1b7132278ce61ce95508dd6b45692482b7440d9a17acb6c",
         }
     },
     "mirrors": []
