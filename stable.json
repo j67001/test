@@ -8,10 +8,13 @@
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://files.catbox.moe/vuo8kv.apk"
+            "url": "https://files.catbox.moe/vuo8kv.apk",
+            "sha256": "943ce0a504ea9b75013e7f9460c4dc2fa56d0504f6c7440b572137d996327383"
+
         },
         "arm64": {
-            "url": "https://files.catbox.moe/vuo8kv.apk"
+            "url": "https://files.catbox.moe/vuo8kv.apk",
+            "sha256": "943ce0a504ea9b75013e7f9460c4dc2fa56d0504f6c7440b572137d996327383"
         }
     },
     "mirrors": []
