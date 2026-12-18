@@ -9,12 +9,12 @@
     "apks": {
         "arm32": {
             "url": "https://files.catbox.moe/fv1zt9.apk",
-            "sha256": "943ce0a504ea9b75013e7f9460c4dc2fa56d0504f6c7440b572137d996327383"
+            "sha256": "53feb817d7c94001c9791f4f28322e1713f0ff21de17a8b2e229fee566a767f8"
 
         },
         "arm64": {
             "url": "https://files.catbox.moe/fv1zt9.apk",
-            "sha256": "943ce0a504ea9b75013e7f9460c4dc2fa56d0504f6c7440b572137d996327383"
+            "sha256": "53feb817d7c94001c9791f4f28322e1713f0ff21de17a8b2e229fee566a767f8"
         }
     },
     "mirrors": []
