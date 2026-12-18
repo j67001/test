@@ -1,20 +1,20 @@
 {
     "schema": 1,
     "channel": "stable",
-    "versionName": "21.6",
-    "versionCode": 10591,
+    "versionName": "21.8",
+    "versionCode": 10593,
     "publishedAt": "2026-12-18",
-    "notes": "ATV 21.6\n自訂字體修改版",
+    "notes": "ATV 21.8\n自訂字體修改版",
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://files.catbox.moe/fv1zt9.apk",
-            "sha256": "53feb817d7c94001c9791f4f28322e1713f0ff21de17a8b2e229fee566a767f8"
+            "url": "https://files.catbox.moe/jh1s4l.apk",
+            "sha256": "93480292bc36abd43e193569bcf6e44e850a2e698d5b55cbc88f3e4711e0bc08"
 
         },
         "arm64": {
-            "url": "https://files.catbox.moe/fv1zt9.apk",
-            "sha256": "53feb817d7c94001c9791f4f28322e1713f0ff21de17a8b2e229fee566a767f8"
+            "url": "https://files.catbox.moe/jh1s4l.apk",
+            "sha256": "93480292bc36abd43e193569bcf6e44e850a2e698d5b55cbc88f3e4711e0bc08"
         }
     },
     "mirrors": []
