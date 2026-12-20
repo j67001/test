@@ -1,20 +1,20 @@
 {
     "schema": 1,
     "channel": "stable",
-    "versionName": "21.8",
-    "versionCode": 10593,
-    "publishedAt": "2026-12-18",
-    "notes": "ATV 21.8\n自訂字體修改版",
+    "versionName": "22.2",
+    "versionCode": 10597,
+    "publishedAt": "2026-12-20",
+    "notes": "ATV 22.2\n字體修改版",
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://www.dropbox.com/scl/fi/i3c7y1ljoiyxgnu1uy17t?rlkey=tupdrw05wtlon84plc2tbmlsz&dl=1",
-            "sha256": "93480292bc36abd43e193569bcf6e44e850a2e698d5b55cbc88f3e4711e0bc08"
+            "url": "https://www.dropbox.com/scl/fi/ktwkbbdtpaoebszjd1wwt?rlkey=upi7kioya6ay16cgas12hbg0k&dl=1",
+            "sha256": "34bd609c7ca86f0173801b3ed2b3c60ee33a2581fe3cca4603b11c12b9f30c99"
 
         },
         "arm64": {
-            "url": "https://www.dropbox.com/scl/fi/i3c7y1ljoiyxgnu1uy17t?rlkey=tupdrw05wtlon84plc2tbmlsz&dl=1",
-            "sha256": "93480292bc36abd43e193569bcf6e44e850a2e698d5b55cbc88f3e4711e0bc08"
+            "url": "https://www.dropbox.com/scl/fi/l2s890od3oz3xyq72w7tb?rlkey=frtq3uhhumcooxnwpskq5cezr&dl=1",
+            "sha256": "fbd4111f4bfaae903fc86a9135c6963de67802f3ac2a82bc3fe0539cc35c97b5"
         }
     },
     "mirrors": []
