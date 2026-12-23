@@ -4,17 +4,17 @@
     "versionName": "22.2",
     "versionCode": 10597,
     "publishedAt": "2026-12-20",
-    "notes": "ATV 22.2\n字體修改版",
+    "notes": "字體修改版",
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://www.dropbox.com/scl/fi/ktwkbbdtpaoebszjd1wwt?rlkey=upi7kioya6ay16cgas12hbg0k&dl=1",
-            "sha256": "34bd609c7ca86f0173801b3ed2b3c60ee33a2581fe3cca4603b11c12b9f30c99"
+            "url": "https://www.dropbox.com/scl/fi/dx4jtaifdqo0dw5bi6vw5?rlkey=dmey90j4brid8km6pusksj2st&dl=1",
+            "sha256": "b8e399a5268e0b92bb0474356c4425ed13951cc03e393bcf95c3113a35dc0ecb"
 
         },
         "arm64": {
-            "url": "https://www.dropbox.com/scl/fi/l2s890od3oz3xyq72w7tb?rlkey=frtq3uhhumcooxnwpskq5cezr&dl=1",
-            "sha256": "fbd4111f4bfaae903fc86a9135c6963de67802f3ac2a82bc3fe0539cc35c97b5"
+            "url": "https://www.dropbox.com/scl/fi/5dluibs742dw4ecsisuup?rlkey=oshzxnhw7jgjtqp8bgicibxkc&dl=1",
+            "sha256": "7ff9c8bb6d816487ce7ddcdc4b34d984b42e87ce38e8c45bcdd755339920eceb"
         }
     },
     "mirrors": []
