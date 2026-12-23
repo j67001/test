@@ -29,13 +29,13 @@
     "list": [
       {
         "name": "ArcaneTV-arm32",
-        "url": "https://www.dropbox.com/scl/fi/dx4jtaifdqo0dw5bi6vw5?rlkey=dmey90j4brid8km6pusksj2st&dl=1",
+        "url": "https://www.dropbox.com/scl/fi/dx4jtaifdqo0dw5bi6vw5/Atv-arm32.apk?rlkey=dmey90j4brid8km6pusksj2st&dl=1",
         "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCoNI9AB-EoH_3JwsgntZfmb1MYNDR11rfx9XkxKmn9g&s",
         "version": "arm32"
       },
       {
         "name": "ArcaneTV-arm64",
-        "url": "https://www.dropbox.com/scl/fi/5dluibs742dw4ecsisuup?rlkey=oshzxnhw7jgjtqp8bgicibxkc&dl=1",
+        "url": "https://www.dropbox.com/scl/fi/5dluibs742dw4ecsisuup/Atv-arm64.apk?rlkey=oshzxnhw7jgjtqp8bgicibxkc&dl=1",
         "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCoNI9AB-EoH_3JwsgntZfmb1MYNDR11rfx9XkxKmn9g&s",
         "version": "arm64"
       }
