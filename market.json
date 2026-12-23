@@ -1,16 +1,8 @@
-
-
 [
   {
     "name": "推薦",
     "list": [
-      {
-        "name": "OK電視",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/leanback-python-armeabi_v7a.apk",
-         //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/leanback-python-armeabi_v7a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v7a"
-      },
+/*
       {
         "name": "蜂蜜電視",
         "url": "https://raw.githubusercontent.com/FongMi/Release/fongmi/apk/release/leanback-python-armeabi_v7a.apk",
@@ -29,66 +21,23 @@
         "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
         "version": "v.250716"
       }
+*/
     ]
   },
   {
-    "name": "OK 正式版",
+    "name": "ArcaneTV",
     "list": [
       {
-        "name": "電視-java",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/leanback-java-armeabi_v7a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/leanback-java-armeabi_v7a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v7a"
+        "name": "ArcaneTV-arm32",
+        "url": "https://www.dropbox.com/scl/fi/dx4jtaifdqo0dw5bi6vw5?rlkey=dmey90j4brid8km6pusksj2st&dl=1",
+        "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCoNI9AB-EoH_3JwsgntZfmb1MYNDR11rfx9XkxKmn9g&s",
+        "version": "arm32"
       },
       {
-        "name": "電視-java",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/leanback-java-arm64_v8a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/leanback-java-arm64_v8a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v8a"
-      },
-      {
-        "name": "電視-py",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/leanback-python-armeabi_v7a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/leanback-python-armeabi_v7a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v7a"
-      },
-      {
-        "name": "電視-py",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/leanback-python-arm64_v8a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/leanback-python-arm64_v8a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v8a"
-      },
-      {
-        "name": "手機-java",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/mobile-java-armeabi_v7a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/mobile-java-armeabi_v7a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v7a"
-      },
-      {
-        "name": "手機-java",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/mobile-java-arm64_v8a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/mobile-java-arm64_v8a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v8a"
-      },
-      {
-        "name": "手機-py",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/mobile-python-armeabi_v7a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/mobile-python-armeabi_v7a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v7a"
-      },
-      {
-        "name": "手機-py",
-        "url": "https://raw.githubusercontent.com/lystv/fmapp/ok/apk/release/mobile-python-arm64_v8a.apk",
-        //"url": "https://raw.githubusercontent.com/FongMi/Release/main/apk/release/mobile-python-arm64_v8a.apk",
-        "icon": "https://ooo.0x0.ooo/2023/06/09/O5fYsj.th.png",
-        "version": "v8a"
+        "name": "ArcaneTV-arm64",
+        "url": "https://www.dropbox.com/scl/fi/5dluibs742dw4ecsisuup?rlkey=oshzxnhw7jgjtqp8bgicibxkc&dl=1",
+        "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCoNI9AB-EoH_3JwsgntZfmb1MYNDR11rfx9XkxKmn9g&s",
+        "version": "arm64"
       }
     ]
   },
@@ -147,7 +96,6 @@
       }
     ]
   },
-*/
 
   {
     "name": "OK 4.x版",
@@ -160,6 +108,7 @@
       }
     ]
   },
+
   {
     "name": "蜂蜜 正式版",
     "list": [
@@ -213,6 +162,7 @@
       }
     ]
   },
+
   {
     "name": "蜂蜜 內測版",
     "list": [
@@ -266,6 +216,8 @@
       }
     ]
   },
+*/
+
   {
     "name": "本地包",
     "list": [
@@ -339,8 +291,5 @@
 */
 
 ]
-
-
-
 
 
