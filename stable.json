@@ -10,11 +10,10 @@
         "arm32": {
             "url": "https://www.dropbox.com/scl/fi/6dubx8nmpr70m9a9yn1c8?rlkey=ajp49s84dk17ugo5c909a2z5r&dl=1",
             "sha256": "638b66a39d1f8f8ab2f70222513296bab4447051c4ec828d28fc82eba81e3cc6"
-
         },
         "arm64": {
-            "url": "https://www.dropbox.com/scl/fi/l8ypzs4b7vowl95r9h3d2?rlkey=xbhmeqx1v57vv9a0ltfsldd3z&dl=1",
-            "sha256": "43f1a83895e256b292f339adf7483999bee044bf665aae748361202df290d863"
+            "url": "https://www.dropbox.com/scl/fi/1g3qzhykx70gmhtpticai?rlkey=rmz4n9l2lzugdkdelgpprjoiy&dl=1",
+            "sha256": "017d670ebbd5685e92e67c58624db8c22314d76f5ef61726ab976759edc7fbc4"
         }
     },
     "mirrors": []
