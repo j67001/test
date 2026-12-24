@@ -8,13 +8,13 @@
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://www.dropbox.com/scl/fi/dx4jtaifdqo0dw5bi6vw5?rlkey=dmey90j4brid8km6pusksj2st&dl=1",
-            "sha256": "b8e399a5268e0b92bb0474356c4425ed13951cc03e393bcf95c3113a35dc0ecb"
+            "url": "https://www.dropbox.com/scl/fi/6dubx8nmpr70m9a9yn1c8?rlkey=ajp49s84dk17ugo5c909a2z5r&dl=1",
+            "sha256": "638b66a39d1f8f8ab2f70222513296bab4447051c4ec828d28fc82eba81e3cc6"
 
         },
         "arm64": {
-            "url": "https://www.dropbox.com/scl/fi/5dluibs742dw4ecsisuup?rlkey=oshzxnhw7jgjtqp8bgicibxkc&dl=1",
-            "sha256": "7ff9c8bb6d816487ce7ddcdc4b34d984b42e87ce38e8c45bcdd755339920eceb"
+            "url": "https://www.dropbox.com/scl/fi/l8ypzs4b7vowl95r9h3d2?rlkey=xbhmeqx1v57vv9a0ltfsldd3z&dl=1",
+            "sha256": "43f1a83895e256b292f339adf7483999bee044bf665aae748361202df290d863"
         }
     },
     "mirrors": []
