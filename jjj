@@ -179,7 +179,17 @@
         "type": "rect",
         "ratio": 1.333
       }
-    }
+    },
+        {
+			"key": "market",
+			"name": "🦄應用商店",
+			"type": 3,
+			"api": "csp_Market",
+			"searchable": 0,
+			"changeable": 0,
+			"ext": "https://github.com/j67001/test/raw/main/market.json",
+			"jar": "https://raw.githubusercontent.com/ediart/tvbox/refs/heads/main/lz/fm.jar"
+		}    
 ], 
 
 /*
