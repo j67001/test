@@ -188,8 +188,8 @@
 			"api": "csp_Market",
 			"searchable": 0,
 			"changeable": 0,
-			"ext": "https://github.com/j67001/test/raw/main/market.json",
-			"jar": "https://github.com/FongMi/CatVodSpider/raw/main/jar/custom_spider.jar"
+			"ext": "https://github.com/j67001/test/raw/main/market.json"
+			//"jar": "https://github.com/FongMi/CatVodSpider/raw/main/jar/custom_spider.jar"
 		}    
 ], 
 
