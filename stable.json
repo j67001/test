@@ -1,19 +1,19 @@
 {
     "schema": 1,
     "channel": "stable",
-    "versionName": "22.2",
-    "versionCode": 10597,
+    "versionName": "22.3",
+    "versionCode": 10598,
     "publishedAt": "2026-12-20",
-    "notes": "字體修改",
+    "notes": "修復篩選.預告返回",
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://www.dropbox.com/scl/fi/hn6xbniyo3syz1vvdcn2x?rlkey=kcz5xjvdsnu7v5ss0qluz4rik&dl=1",
-            "sha256": "fc6cb9177b725eca115a7f5cebf112a308d152ce9b0dd8211f46a1b4e6a386ed"
+            "url": "https://www.dropbox.com/scl/fi/50bzx4mf6dcl5uwqtivnd?rlkey=nycgp4pxohi8yzfnecfz4wjxo&dl=1",
+            "sha256": "24f908cc62514127bbb69c85638a53d4242e6eb658a73e332f15cfac9e0ee29f"
         },
         "arm64": {
-            "url": "https://www.dropbox.com/scl/fi/1g3qzhykx70gmhtpticai?rlkey=rmz4n9l2lzugdkdelgpprjoiy&dl=1",
-            "sha256": "017d670ebbd5685e92e67c58624db8c22314d76f5ef61726ab976759edc7fbc4"
+            "url": "https://www.dropbox.com/scl/fi/qn1mo1zuaoqljh9w1gpme?rlkey=ehlonwfa1t96k947dpru19uzw&dl=1",
+            "sha256": "9d288d59173634b9f07023dd0fe0123e5c77db6783c5f22423819e656ccfb983"
         }
     },
     "mirrors": []
