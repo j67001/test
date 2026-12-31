@@ -1,19 +1,19 @@
 {
     "schema": 1,
     "channel": "stable",
-    "versionName": "22.3",
-    "versionCode": 10598,
-    "publishedAt": "2026-12-20",
-    "notes": "修復篩選.預告返回",
+    "versionName": "22.4",
+    "versionCode": 10599,
+    "publishedAt": "2026-12-21",
+    "notes": "修復預告問題",
     "minSupportedCode": 0,
     "apks": {
         "arm32": {
-            "url": "https://www.dropbox.com/scl/fi/50bzx4mf6dcl5uwqtivnd?rlkey=nycgp4pxohi8yzfnecfz4wjxo&dl=1",
-            "sha256": "24f908cc62514127bbb69c85638a53d4242e6eb658a73e332f15cfac9e0ee29f"
+            "url": "https://www.dropbox.com/scl/fi/mmavaft4p37jr61efasw8?rlkey=l7amm76m98kmjps5kktu0m6yg&dl=1",
+            "sha256": "4224c6a91ca40553c5280a6cffe08f959e57753baa4ab5765699b9d027c93da7"
         },
         "arm64": {
-            "url": "https://www.dropbox.com/scl/fi/qn1mo1zuaoqljh9w1gpme?rlkey=ehlonwfa1t96k947dpru19uzw&dl=1",
-            "sha256": "9d288d59173634b9f07023dd0fe0123e5c77db6783c5f22423819e656ccfb983"
+            "url": "https://www.dropbox.com/scl/fi/157tnjb34s2tcndh8uktq?rlkey=lziodlcn73vui18zwloqx8x73&dl=1",
+            "sha256": "b9fde68dc409210127bc725afa72bddd55b8dcba847c5c415ac4f84684950c28"
         }
     },
     "mirrors": []
